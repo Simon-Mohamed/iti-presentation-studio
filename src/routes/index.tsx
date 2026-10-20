@@ -3,10 +3,16 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { slides } from "@/slides/slides";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (q: Record<string, unknown>): { s?: number; print?: boolean } => ({
-    s: q["s"] !== undefined ? Math.min(Math.max(Number(q["s"]) || 1, 1), slides.length) : undefined,
-    print: q["print"] !== undefined ? true : undefined,
-  }),
+  validateSearch: (q: Record<string, unknown>): { s?: number; print?: boolean } => {
+    const res: { s?: number; print?: boolean } = {};
+    if (q["s"] !== undefined) {
+      res.s = Math.min(Math.max(Number(q["s"]) || 1, 1), slides.length);
+    }
+    if (q["print"] !== undefined) {
+      res.print = true;
+    }
+    return res;
+  },
   head: () => ({
     meta: [
       { title: "Generative AI & Prompt Engineering — ITI Lecture" },
@@ -93,10 +99,15 @@ function Deck() {
     <div className="flex h-screen flex-col bg-ink">
       <div
         className="min-h-0 flex-1 p-3 md:p-6"
-        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+          if (touch) touchX.current = touch.clientX;
+        }}
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
-          const dx = e.changedTouches[0].clientX - touchX.current;
+          const touch = e.changedTouches[0];
+          if (!touch) return;
+          const dx = touch.clientX - touchX.current;
           if (Math.abs(dx) > 50) go(dx < 0 ? s + 1 : s - 1);
           touchX.current = null;
         }}
