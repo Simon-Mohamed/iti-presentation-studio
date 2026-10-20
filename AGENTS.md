@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Slides are data in `src/slides/slides.tsx` rendered via `SlideLayout` at 1920x1080 and scaled in `src/routes/index.tsx`; style through `--slide-*`/theme tokens in styles.css so one edit restyles the deck.
