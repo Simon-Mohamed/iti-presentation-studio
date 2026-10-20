@@ -3,9 +3,9 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { slides } from "@/slides/slides";
 
 export const Route = createFileRoute("/")({
-  validateSearch: (s: Record<string, unknown>) => ({
-    s: Math.min(Math.max(Number(s.s) || 1, 1), slides.length),
-    print: s.print !== undefined ? true : undefined,
+  validateSearch: (q: Record<string, unknown>): { s?: number; print?: boolean } => ({
+    s: q["s"] !== undefined ? Math.min(Math.max(Number(q["s"]) || 1, 1), slides.length) : undefined,
+    print: q["print"] !== undefined ? true : undefined,
   }),
   head: () => ({
     meta: [
@@ -43,17 +43,20 @@ function Scaled({ children }: { children: ReactNode }) {
 }
 
 function Deck() {
-  const { s, print } = Route.useSearch();
+  const search = Route.useSearch();
+  const s = search.s ?? 1;
+  const print = search.print;
   const navigate = useNavigate({ from: "/" });
   const [notes, setNotes] = useState(false);
   const idx = s - 1;
+  const cur = slides[idx]!;
   const go = useCallback(
     (n: number) => navigate({ search: { s: Math.min(Math.max(n, 1), slides.length) }, replace: true }),
     [navigate],
   );
 
   useEffect(() => {
-    document.title = `${s}/${slides.length} — ${slides[idx].title}`;
+    document.title = `${s}/${slides.length} — ${cur.title}`;
   }, [s, idx]);
 
   useEffect(() => {
@@ -99,13 +102,13 @@ function Deck() {
         }}
       >
         <Scaled>
-          <div key={idx} className="h-full w-full">{slides[idx].render(s)}</div>
+          <div key={idx} className="h-full w-full">{cur.render(s)}</div>
         </Scaled>
       </div>
       {notes && (
         <div dir="rtl" className="max-h-[30vh] overflow-auto border-t border-ink-foreground/10 bg-ink px-8 py-5 font-arabic text-lg leading-relaxed text-ink-foreground">
-          <div className="mb-1 text-sm text-primary">ملاحظات المحاضر · {slides[idx].title}</div>
-          {slides[idx].notes}
+          <div className="mb-1 text-sm text-primary">ملاحظات المحاضر · {cur.title}</div>
+          {cur.notes}
         </div>
       )}
       <div className="flex items-center justify-between gap-3 border-t border-ink-foreground/10 px-4 py-3">
