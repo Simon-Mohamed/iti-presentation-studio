@@ -25,7 +25,7 @@ export function SlideLayout({
       <div className="absolute inset-x-[110px] top-[56px] flex items-center justify-between">
         <span className={`slide-kicker ${tone === "light" ? "text-primary" : "opacity-80"}`}>{section}</span>
         {tone === "light" ? (
-          <span className="flex h-[56px] items-center rounded-full bg-primary px-6">
+          <span className="flex h-[56px] items-center bg-primary px-6">
             <img src={logo} alt="ITI" className="h-[38px]" />
           </span>
         ) : (
@@ -50,6 +50,7 @@ export function Title({ kicker, children }: { kicker?: string; children: ReactNo
     <div className="mb-12">
       {kicker && <div className="slide-kicker mb-5 text-muted-foreground">{kicker}</div>}
       <h2 className="slide-title">{children}</h2>
+      <div className="mt-6 h-[8px] w-[140px] bg-primary" />
     </div>
   );
 }
