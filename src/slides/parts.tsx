@@ -18,15 +18,21 @@ export function SlideLayout({
   const cls = tone === "red" ? "slide-red" : tone === "ink" ? "slide-ink" : "";
   return (
     <div className={`slide-content ${cls}`}>
-      {tone === "light" && <div className="absolute left-0 top-0 h-full w-[14px] bg-primary" />}
-      {tone !== "light" && (
+      {tone === "light" ? (
+        <>
+          <img src={pattern} alt="" className="absolute -right-[40px] bottom-[60px] h-[360px] w-[260px] object-cover opacity-[0.12]" />
+          <div className="slide-tagline absolute bottom-0 left-1/2 flex h-[54px] w-[1200px] -translate-x-1/2 items-center justify-center text-[20px]">
+            People Develop Countries … We Develop P.E.O.P.L.E.
+          </div>
+        </>
+      ) : (
         <img src={pattern} alt="" className="absolute bottom-0 left-0 h-[70px] w-full object-cover opacity-90" />
       )}
       <div className="absolute inset-x-[110px] top-[56px] flex items-center justify-between">
         <span className={`slide-kicker ${tone === "light" ? "text-primary" : "opacity-80"}`}>{section}</span>
         {tone === "light" ? (
-          <span className="flex h-[56px] items-center bg-primary px-6">
-            <img src={logo} alt="ITI" className="h-[38px]" />
+          <span className="flex h-[64px] items-center rounded-[32px_12px_32px_12px] bg-primary px-7 shadow-[0_14px_30px_-12px_var(--primary)]">
+            <img src={logo} alt="ITI" className="h-[40px]" />
           </span>
         ) : (
           <img src={logo} alt="ITI" className="h-[56px]" />
@@ -36,7 +42,7 @@ export function SlideLayout({
       {page !== undefined && (
         <div
           className={`slide-chrome absolute bottom-[100px] right-[110px] slide-mono ${tone === "light" ? "text-muted-foreground" : "opacity-70"}`}
-          style={{ bottom: tone === "light" ? 44 : 96 }}
+          style={{ bottom: tone === "light" ? 70 : 96 }}
         >
           GenAI & Prompt Engineering · {String(page).padStart(2, "0")}
         </div>
@@ -50,7 +56,7 @@ export function Title({ kicker, children }: { kicker?: string; children: ReactNo
     <div className="mb-12">
       {kicker && <div className="slide-kicker mb-5 text-muted-foreground">{kicker}</div>}
       <h2 className="slide-title">{children}</h2>
-      <div className="mt-6 h-[8px] w-[140px] bg-primary" />
+      <div className="mt-5 h-[6px] w-[120px] rounded-full bg-[image:var(--gradient-red)]" />
     </div>
   );
 }

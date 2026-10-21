@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Cairo", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-arabic: "Cairo", "Manrope", sans-serif;
@@ -42,7 +42,7 @@
 :root {
   --radius: 1rem;
   /* ITI identity: signature red, white, charcoal */
-  --background: oklch(0.975 0.008 80);
+  --background: oklch(0.985 0.002 30);
   --foreground: oklch(0.2 0.01 20);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.01 20);
@@ -97,13 +97,14 @@
   --slide-kicker: 22px;
   --slide-chrome: 20px;
 }
-.slide-red { background: radial-gradient(circle at 85% 15%, color-mix(in oklab, var(--primary) 70%, white) 0%, transparent 45%), var(--gradient-red); color: var(--primary-foreground); }
-.slide-content::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: linear-gradient(color-mix(in oklab, currentColor 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, currentColor 6%, transparent) 1px, transparent 1px); background-size: 96px 96px; mask-image: linear-gradient(180deg, black, transparent 70%); }
-.slide-ink { background: radial-gradient(circle at 15% 90%, color-mix(in oklab, var(--primary) 35%, transparent) 0%, transparent 45%), var(--ink); color: var(--ink-foreground); }
-
-.slide-title-lg { font-family: var(--font-display); font-weight: 700; font-size: var(--slide-title-lg); line-height: .92; letter-spacing: -0.055em; }
-.slide-title { font-family: var(--font-display); font-weight: 700; font-size: var(--slide-title); line-height: .98; letter-spacing: -0.045em; }
-.slide-subtitle { font-family: var(--font-display); font-weight: 600; font-size: var(--slide-subtitle); line-height: 1.15; letter-spacing: -0.02em; }
+.slide-content { background: radial-gradient(ellipse 60% 80% at 0% 0%, oklch(0.93 0.004 30) 0%, transparent 60%), linear-gradient(115deg, transparent 30%, oklch(1 0 0 / .9) 42%, transparent 55%), radial-gradient(ellipse 50% 60% at 100% 100%, oklch(0.94 0.006 30) 0%, transparent 70%), var(--background); }
+.slide-red { background: radial-gradient(ellipse 70% 90% at 90% 0%, color-mix(in oklab, var(--primary) 75%, white) 0%, transparent 60%), var(--gradient-red); color: var(--primary-foreground); }
+.slide-ink { background: radial-gradient(ellipse 60% 70% at 100% 100%, color-mix(in oklab, var(--primary) 40%, transparent) 0%, transparent 60%), var(--ink); color: var(--ink-foreground); }
+.slide-tagline { background: var(--gradient-red); color: var(--primary-foreground); border-radius: 48px 48px 0 0; font-family: var(--font-mono); font-weight: 700; letter-spacing: .32em; }
+.slide-title-lg { font-family: var(--font-display); font-weight: 800; font-size: var(--slide-title-lg); line-height: 1.02; letter-spacing: -0.02em; }
+.slide-title { font-family: var(--font-display); font-weight: 800; font-size: var(--slide-title); line-height: 1.05; letter-spacing: -0.015em; color: var(--primary); }
+.slide-red .slide-title, .slide-ink .slide-title { color: inherit; }
+.slide-subtitle { font-family: var(--font-display); font-weight: 700; font-size: var(--slide-subtitle); line-height: 1.15; letter-spacing: -0.02em; }
 .slide-body-lg { font-size: var(--slide-body-lg); line-height: 1.3; }
 .slide-body { font-size: var(--slide-body); line-height: 1.35; }
 .slide-caption { font-size: var(--slide-caption); line-height: 1.3; }
@@ -111,22 +112,23 @@
 .slide-chrome { font-size: var(--slide-chrome); line-height: 1.15; white-space: nowrap; }
 .slide-mono { font-family: var(--font-mono); }
 
+.slide-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--gradient-red); }
 .slide-card {
   background: var(--card);
-  border: 3px solid var(--foreground);
-  border-radius: 6px;
-  box-shadow: 10px 10px 0 var(--primary);
-  transition: transform .2s;
+  border: 1px solid var(--border);
+  border-radius: 90px 28px 28px 28px;
+  box-shadow: 0 30px 60px -28px color-mix(in oklab, var(--primary) 35%, transparent);
+  position: relative; overflow: hidden;
 }
 .slide-prompt {
   font-family: var(--font-mono);
   background: var(--ink);
   color: var(--ink-foreground);
-  border-radius: 6px;
-  border-left: 14px solid var(--primary);
-  box-shadow: 10px 10px 0 color-mix(in oklab, var(--primary) 40%, transparent);
+  border-radius: 60px 24px 24px 24px;
+  border-left: 12px solid var(--primary);
+  box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--primary) 50%, transparent);
 }
-.hl { color: var(--primary); background: linear-gradient(transparent 70%, var(--primary-soft) 70%); }
+.hl { color: var(--primary); }
 .slide-red .hl, .slide-ink .hl-light { color: var(--primary-soft); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
