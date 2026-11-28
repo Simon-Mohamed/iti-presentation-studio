@@ -11,7 +11,7 @@ Redesign the existing presentation as a polished, classroom-ready ITI lecture wi
 - Verify the visual result across representative slides and viewport sizes, confirm all existing interactions remain available, and check the build and tests.
 
 ## Content constraint
-The current project contains 38 slide records; the request specifies 40. Do not invent the missing two slides. Keep their source content pending until the user supplies it, then include it without changing meaning.
+The current project contains all 40 requested slide records. Preserve every slide and do not invent, remove, or rewrite educational content.
 
 ## Technical approach
 Use the existing `SlideLayout`, slide data, and shared design tokens. Add reusable visual primitives only where they help express distinct slide purposes; keep the scaling and 16:9 canvas intact.
