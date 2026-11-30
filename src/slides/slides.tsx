@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Card, Prompt, SlideLayout, Tag, Title } from "./parts";
+import { mythVsRealitySlide } from "./myth-vs-reality";
 
 export type SlideDef = { title: string; notes: string; render: (page: number) => ReactNode };
 
@@ -101,255 +102,36 @@ export const slides: SlideDef[] = [
   render: (p) => (
     <SlideLayout section="Introduction" page={p}>
       <div className="flex h-full flex-col">
-        <Title kicker="The big picture">
-          Generative AI & Prompt Engineering
-        </Title>
+        <Title kicker="The big picture">Generative AI & Prompt Engineering</Title>
 
-        <div className="rise grid flex-1 grid-cols-[1.2fr_0.8fr] items-center gap-12">
+        <ul className="rise flex flex-1 flex-col justify-center gap-7">
+          {[
+            "Generative AI creates new content like text, images, and music from data.",
+            "It learns patterns from huge datasets to produce human-like output.",
+            "It’s revolutionizing fields from education to entertainment to software development.",
+            "Generative AI is not just smart—it’s creative.",
+            "With the right prompt, Generative AI can write, draw, or even code.",
+          ].map((point, index) => (
+            <li key={index} className="flex items-start gap-7">
+              <span className="mt-[15px] size-3 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              <p className="slide-body-lg leading-[1.35]">{point}</p>
+            </li>
+          ))}
+        </ul>
 
-          {/* Left: Main content */}
-          <div>
-            <ul className="slide-body-lg space-y-7 leading-relaxed">
-              <li>
-                <span className="mr-3 text-primary">•</span>
-                Generative AI creates new content like text, images,
-                and music from data.
-              </li>
-
-              <li>
-                <span className="mr-3 text-primary">•</span>
-                It learns patterns from huge datasets to produce
-                human-like output.
-              </li>
-
-              <li>
-                <span className="mr-3 text-primary">•</span>
-                It's revolutionizing fields from education to
-                entertainment to software development.
-              </li>
-
-              <li>
-                <span className="mr-3 text-primary">•</span>
-                Generative AI is not just smart —
-                <span className="font-bold text-primary">
-                  {" "}it's creative.
-                </span>
-              </li>
-
-              <li>
-                <span className="mr-3 text-primary">•</span>
-                With the right prompt, Generative AI can write,
-                draw, or even code.
-              </li>
-            </ul>
-          </div>
-
-          {/* Right: Visual element */}
-          <div className="flex items-center justify-center">
-            <div className="relative flex aspect-square w-full max-w-[540px]
-              items-center justify-center rounded-[40px]
-              bg-primary-soft">
-
-              <div className="absolute left-8 top-10 rounded-2xl
-                bg-card px-6 py-4 shadow-lg">
-                <span className="slide-caption text-primary font-bold">
-                  Text
-                </span>
-              </div>
-
-              <div className="absolute right-8 top-24 rounded-2xl
-                bg-card px-6 py-4 shadow-lg">
-                <span className="slide-caption text-primary font-bold">
-                  Images
-                </span>
-              </div>
-
-              <div className="absolute bottom-16 left-10 rounded-2xl
-                bg-card px-6 py-4 shadow-lg">
-                <span className="slide-caption text-primary font-bold">
-                  Code
-                </span>
-              </div>
-
-              <div className="flex flex-col items-center">
-                <div className="flex h-48 w-48 items-center
-                  justify-center rounded-[48px] bg-primary
-                  text-[100px] shadow-xl">
-                  🤖
-                </div>
-
-                <div className="slide-subtitle mt-8 font-bold">
-                  Generative AI
-                </div>
-
-                <div className="slide-caption mt-2 text-muted-foreground">
-                  Turning ideas into creations
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom takeaway */}
-        <div className="mt-8 border-t border-border pt-7 text-center">
+        <div className="mt-7 border-t-2 border-primary/20 pt-6">
           <p className="slide-subtitle font-bold text-primary">
-            Prompt Engineering and Beyond:
-            {" "}It's the Human Touch that Powers Generative AI Success.
+            Prompt Engineering and Beyond: The Human Touch that Powers Generative AI Success
           </p>
         </div>
       </div>
     </SlideLayout>
   ),
 },
-
-  // --- SLIDE 07 (AI: Myth vs Reality) ---
-  {
-    title: "AI: Myth vs. Reality",
-    notes:
-      "ناقش مع الطلاب الخرافات الثمانية. وضّح أن GenAI أداة قوية لكنها ليست واعية أو معصومة من الخطأ. ركّز على أهمية المهارات البشرية، كتابة الـ prompts الجيدة، والتحقق من المخرجات قبل استخدامها.",
-    render: (p) => (
-      <SlideLayout section="Grounding" page={p}>
-        <Title kicker="Separating Hype From Reality">
-          AI: Myth vs. Reality
-        </Title>
-
-        <div className="rise grid grid-cols-2 gap-7">
-
-          {/* MYTHS */}
-          <div className="slide-card p-6 space-y-4">
-            <div className="slide-subtitle font-bold text-destructive border-b border-border pb-3">
-              ✕ The Myths
-            </div>
-
-            <div className="space-y-4">
-              {[
-                [
-                  "Generative AI is always correct.",
-                  "It understands like a human.",
-                ],
-                [
-                  "GenAI can think or feel.",
-                  "It creates completely original content.",
-                ],
-                [
-                  "Anyone can use GenAI without skill.",
-                  "It will replace all human jobs.",
-                ],
-                [
-                  "AI-generated content is always safe to use.",
-                  "Only tech experts can use it.",
-                ],
-              ].flat().map((myth, i) => (
-                <div
-                  key={i}
-                  className="flex gap-3 border-b border-border/60 pb-3 last:border-0"
-                >
-                  <span className="font-bold text-destructive shrink-0">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="slide-caption font-medium">
-                    {myth}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* REALITY */}
-          <div className="slide-card p-6 space-y-4">
-            <div className="slide-subtitle font-bold text-primary border-b border-border pb-3">
-              ✓ The Reality
-            </div>
-
-            <div className="space-y-4">
-              {[
-                "AI can confidently generate false or misleading content.",
-                "AI predicts patterns; it doesn't truly comprehend meaning or context.",
-                "AI has no emotions, consciousness, or self-awareness.",
-                "It recombines existing data in new ways — not always truly creative.",
-                "Without good prompts, results can be vague or unhelpful.",
-                "GenAI supports humans — it doesn't replace creativity, empathy, or judgment.",
-                "It may include bias, inappropriate, or copyrighted information.",
-                "Today's tools are user-friendly for writers, students, designers, and more.",
-              ].map((reality, i) => (
-                <div
-                  key={i}
-                  className="flex gap-3 border-b border-border/60 pb-3 last:border-0"
-                >
-                  <span className="font-bold text-primary shrink-0">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="slide-caption">
-                    {reality}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
-      </SlideLayout>
-    ),
-  },
-
-  
-  {
-    title: "Why are we here?",
-    notes:
-      "افتح بنقاش: الـ AI مش هياخد شغلك، لكن اللي بيستخدم AI كويس ممكن ياخده. ركّز على إن الفرق هو المهارة البشرية في توجيه الأداة (الـ Prompt).",
-    render: (p) => (
-      <SlideLayout tone="ink" section="The big idea" page={p}>
-        <div className="rise flex h-full flex-col justify-center">
-          <p className="slide-title-lg max-w-[1600px]">
-            "AI won't replace you.
-            <br />A person <span className="text-primary">using AI</span> might."
-          </p>
-          <p className="slide-body-lg mt-12 max-w-[1300px] opacity-75">
-            Generative AI is not just smart — it's creative. With the right prompt it can write, draw, analyse and
-            code. The human touch is what makes it succeed.
-          </p>
-        </div>
-      </SlideLayout>
-    ),
-  },
   {
     title: "Part 1 — From AI to GenAI",
     notes: "انتقال للجزء الأول.",
     render: (p) => SectionSlide(p, "01", "From AI to Generative AI", "How we got here — and what actually changed."),
-  },
-  {
-    title: "Evolution of AI",
-    notes:
-      "احكيها كقصة: 1950 تورينج سأل هل الآلة تفكر؟ 1956 ظهر مصطلح AI. 1997 Deep Blue غلب بطل العالم في الشطرنج. 2012 AlexNet بداية ثورة الـ Deep Learning. 2017 جوجل نشرت ورقة Transformer اللي هي أساس كل الـ LLMs. نوفمبر 2022 ChatGPT. ودلوقتي عصر الـ Reasoning والـ Agents.",
-    render: (p) => (
-      <SlideLayout section="Timeline" page={p}>
-        <Title kicker="70 years in one slide">The evolution of AI</Title>
-        <div className="relative mt-24">
-          <div className="absolute left-0 right-0 top-[38px] h-[6px] rounded bg-primary" />
-          <div className="rise grid grid-cols-7 gap-6">
-            {[
-              ["1950", "Turing Test", "“Can machines think?”"],
-              ["1956", "“AI” is born", "Dartmouth workshop"],
-              ["1997", "Deep Blue", "Beats chess world champion"],
-              ["2012", "Deep Learning", "AlexNet wins ImageNet"],
-              ["2017", "Transformer", "“Attention Is All You Need”"],
-              ["2022", "ChatGPT", "GenAI goes mainstream"],
-              ["Now", "Reasoning & Agents", "AI that plans and acts"],
-            ].map(([y, t, d], i) => (
-              <div key={y} className="flex flex-col">
-                <div
-                  className={`mb-10 h-[82px] w-[82px] rounded-full border-[6px] border-primary ${i >= 5 ? "bg-primary" : "bg-card"}`}
-                />
-                <div className="slide-subtitle slide-mono text-primary">{y}</div>
-                <div className="slide-body mt-3 font-bold">{t}</div>
-                <div className="slide-caption mt-2 text-muted-foreground">{d}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </SlideLayout>
-    ),
   },
   {
     title: "AI vs ML vs DL vs GenAI",
@@ -388,6 +170,129 @@ export const slides: SlideDef[] = [
               </div>
             ))}
           </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  mythVsRealitySlide,
+
+  {
+    title: "Evolution of AI",
+    notes:
+      "احكيها كقصة: 1950 تورينج سأل هل الآلة تفكر؟ 1956 ظهر مصطلح AI. 1997 Deep Blue غلب بطل العالم في الشطرنج. 2012 AlexNet بداية ثورة الـ Deep Learning. 2017 جوجل نشرت ورقة Transformer اللي هي أساس كل الـ LLMs. نوفمبر 2022 ChatGPT. ودلوقتي عصر الـ Reasoning والـ Agents.",
+    render: (p) => (
+      <SlideLayout section="Timeline" page={p}>
+        <Title kicker="70 years in one slide">The evolution of AI</Title>
+        <div className="relative mt-24">
+          <div className="absolute left-0 right-0 top-[38px] h-[6px] rounded bg-primary" />
+          <div className="rise grid grid-cols-7 gap-6">
+            {[
+              ["1950", "Turing Test", "“Can machines think?”"],
+              ["1956", "“AI” is born", "Dartmouth workshop"],
+              ["1997", "Deep Blue", "Beats chess world champion"],
+              ["2012", "Deep Learning", "AlexNet wins ImageNet"],
+              ["2017", "Transformer", "“Attention Is All You Need”"],
+              ["2022", "ChatGPT", "GenAI goes mainstream"],
+              ["Now", "Reasoning & Agents", "AI that plans and acts"],
+            ].map(([y, t, d], i) => (
+              <div key={y} className="flex flex-col">
+                <div
+                  className={`mb-10 h-[82px] w-[82px] rounded-full border-[6px] border-primary ${i >= 5 ? "bg-primary" : "bg-card"}`}
+                />
+                <div className="slide-subtitle slide-mono text-primary">{y}</div>
+                <div className="slide-body mt-3 font-bold">{t}</div>
+                <div className="slide-caption mt-2 text-muted-foreground">{d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Why do we need to know about Gen AI?",
+    notes:
+      "ابدأ بسؤال الطلاب عن سبب أهمية فهم Gen AI الآن. اربط الإجابات بتغيّر العمل والتعلّم، وتوفير الوقت، وبناء مهارات قابلة للتطور، والتحقق من النتائج والاستخدام المسؤول.",
+    render: (p) => (
+      <SlideLayout section="Why it matters" page={p}>
+        <Title kicker="The case for AI literacy">Why do we need to know about Gen AI?</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[
+            ["01", "AI is everywhere", "It is changing how we work, learn, communicate and create."],
+            ["02", "Boost productivity", "Automate routine tasks and get a useful first draft faster."],
+            ["03", "Stay adaptable", "Build skills that transfer as tools and roles continue to evolve."],
+            ["04", "Think critically", "Know what AI can and cannot do, verify answers and use it responsibly."],
+          ].map(([number, title, description]) => (
+            <Card key={number} className="min-h-[230px]">
+              <div className="flex items-start gap-6">
+                <span className="slide-mono slide-subtitle text-primary">{number}</span>
+                <div>
+                  <h3 className="slide-subtitle">{title}</h3>
+                  <p className="slide-body mt-4 text-muted-foreground">{description}</p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+        <p className="slide-body-lg mt-7 border-l-8 border-primary pl-6">
+          Knowing AI is not about replacing your skills. It is about making them more powerful.
+        </p>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Who should learn about Gen AI?",
+    notes:
+      "وضّح أن Gen AI مناسب للمطورين المتخصصين في AI/ML، ومطوري البرمجيات، ولكل شخص يريد رفع إنتاجيته في أي مهنة.",
+    render: (p) => (
+      <SlideLayout section="Gen AI is for everyone" page={p}>
+        <Title kicker="Every role. Every profession.">Who should learn about Gen AI?</Title>
+        <div className="rise grid grid-cols-3 gap-7">
+          <Card className="min-h-[600px]">
+            <div className="slide-mono slide-subtitle text-primary">01</div>
+            <h3 className="slide-subtitle mt-7">AI / Machine Learning Developers</h3>
+            <div className="mt-6 h-[6px] w-[90px] rounded-full bg-primary" />
+            <p className="slide-body mt-7 text-muted-foreground">
+              Design and refine Generative AI models to create more intelligent and efficient AI-driven solutions.
+            </p>
+          </Card>
+          <Card className="min-h-[600px]">
+            <div className="slide-mono slide-subtitle text-primary">02</div>
+            <h3 className="slide-subtitle mt-7">Software Developers</h3>
+            <div className="mt-6 h-[6px] w-[90px] rounded-full bg-primary" />
+            <ul className="slide-body mt-7 list-disc space-y-6 pl-7 text-muted-foreground">
+              <li>Use AI tools to increase productivity in development tasks.</li>
+              <li>Leverage Generative AI APIs to build AI-powered applications.</li>
+            </ul>
+          </Card>
+          <Card className="min-h-[600px]">
+            <div className="slide-mono slide-subtitle text-primary">03</div>
+            <h3 className="slide-subtitle mt-7">Everyone</h3>
+            <div className="mt-6 h-[6px] w-[90px] rounded-full bg-primary" />
+            <p className="slide-body mt-7 text-muted-foreground">
+              In today’s AI-centric world, everyone should know the basics of Generative AI and use AI tools in their
+              workflows to boost productivity—whatever their profession.
+            </p>
+          </Card>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Why are we here?",
+    notes:
+      "افتح بنقاش: الـ AI مش هياخد شغلك، لكن اللي بيستخدم AI كويس ممكن ياخده. ركّز على إن الفرق هو المهارة البشرية في توجيه الأداة (الـ Prompt).",
+    render: (p) => (
+      <SlideLayout tone="ink" section="The big idea" page={p}>
+        <div className="rise flex h-full flex-col justify-center">
+          <p className="slide-title-lg max-w-[1600px]">
+            "AI won't replace you.
+            <br />A person <span className="text-primary">using AI</span> might."
+          </p>
+          <p className="slide-body-lg mt-12 max-w-[1300px] opacity-75">
+            Generative AI is not just smart — it's creative. With the right prompt it can write, draw, analyse and
+            code. The human touch is what makes it succeed.
+          </p>
         </div>
       </SlideLayout>
     ),
