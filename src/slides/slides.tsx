@@ -21,7 +21,7 @@ export const slides: SlideDef[] = [
     notes:
       "رحّب بالطلاب وعرّف نفسك. اسألهم: مين فيكم استخدم ChatGPT النهارده؟ ارفعوا إيديكم. الهدف إنهم يخرجوا قادرين يستخدموا أدوات الـ AI باحتراف وبمسؤولية.",
     render: () => (
-      <SlideLayout tone="red" section="ITI · Intensive Code Camp">
+      <SlideLayout tone="red" section="ITI">
         <div className="rise flex h-full flex-col justify-center">
           <div className="slide-kicker opacity-80">Course · 3h Lecture + 3h Lab</div>
           <h1 className="slide-title-lg mt-8 max-w-[1500px]">
@@ -61,6 +61,40 @@ export const slides: SlideDef[] = [
       </SlideLayout>
     ),
   },
+    // --- SLIDE 03 (MaharaTech Talks Resources - PDF p.3) ---
+  {
+    title: "MaharaTech Talks Resources",
+    notes:
+      "وضّح للطلاب الموارد المتاحة على منصة مهارة تك مجاناً: كورس 2294 لاستكشاف أدوات الذكاء التوليدي واتجاهاته، وكورس 2299 المخصص لأدوات المطور العصري.",
+    render: (p) => (
+      <SlideLayout section="Recommended Resources" page={p}>
+        <Title kicker="MaharaTech Talks">Self-Paced Learning Resources</Title>
+        <p className="slide-body-lg max-w-[1300px]">
+          Access official self-paced video modules on MaharaTech to reinforce key concepts discussed in this course:
+        </p>
+        <div className="rise mt-12 grid grid-cols-2 gap-10">
+          <Card>
+            <span className="slide-caption text-primary font-bold">COURSE #2294</span>
+            <div className="slide-subtitle font-bold mt-2">Exploring Generative AI: Tools & Future Trends</div>
+            <p className="slide-body mt-4 text-muted-foreground">
+              A comprehensive walkthrough of the generative landscape, practical use cases, and workforce shifts.
+            </p>
+            <div className="slide-mono slide-caption text-primary mt-6">maharatech.gov.eg/course/view.php?id=2294</div>
+          </Card>
+          <Card>
+            <span className="slide-caption text-primary font-bold">COURSE #2299</span>
+            <div className="slide-subtitle font-bold mt-2">Gen-AI: Tools for the Modern Developer</div>
+            <p className="slide-body mt-4 text-muted-foreground">
+              Actionable techniques for developers leveraging modern LLMs for coding, refactoring, and debugging.
+            </p>
+            <div className="slide-mono slide-caption text-primary mt-6">maharatech.gov.eg/course/view.php?id=2299</div>
+          </Card>
+        </div>
+      </SlideLayout>
+    ),
+  },
+
+  
   {
     title: "Why are we here?",
     notes:
