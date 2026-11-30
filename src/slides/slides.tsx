@@ -103,61 +103,25 @@ export const slides: SlideDef[] = [
       <div className="flex h-full flex-col">
         <Title kicker="The big picture">Generative AI & Prompt Engineering</Title>
 
-        <div className="rise grid min-h-0 flex-1 grid-cols-[1.05fr_0.95fr] items-center gap-14">
-          <div className="flex flex-col gap-8">
-            <p className="slide-title text-[76px] leading-[1.08]">
-              Patterns in.
-              <br />Possibilities <span className="text-primary">out.</span>
-            </p>
-            <div className="flex flex-col gap-5">
-              {[
-                ["01", "Learns patterns", "Finds structure in vast amounts of data."],
-                ["02", "Makes something new", "Creates text, images, music, and code."],
-                ["03", "Works across fields", "From learning and design to software."],
-              ].map(([n, title, detail]) => (
-                <div key={n} className="flex items-start gap-5 border-t border-border/80 pt-5">
-                  <span className="slide-mono slide-caption pt-1 text-primary">{n}</span>
-                  <div>
-                    <h3 className="slide-body font-bold">{title}</h3>
-                    <p className="slide-caption mt-1 text-muted-foreground">{detail}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <ul className="rise flex flex-1 flex-col justify-center gap-7">
+          {[
+            "Generative AI creates new content like text, images, and music from data.",
+            "It learns patterns from huge datasets to produce human-like output.",
+            "It’s revolutionizing fields from education to entertainment to software development.",
+            "Generative AI is not just smart—it’s creative.",
+            "With the right prompt, Generative AI can write, draw, or even code.",
+          ].map((point, index) => (
+            <li key={index} className="flex items-start gap-7">
+              <span className="mt-[15px] size-3 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              <p className="slide-body-lg leading-[1.35]">{point}</p>
+            </li>
+          ))}
+        </ul>
 
-          <div className="relative flex h-full max-h-[610px] min-h-[500px] flex-col justify-center overflow-hidden rounded-[36px] bg-primary-soft p-12">
-            <div className="absolute -right-24 -top-24 size-[340px] rounded-full border border-primary/15" />
-            <div className="absolute -right-8 -top-8 size-[220px] rounded-full border border-primary/20" />
-            <div className="relative flex flex-col gap-8">
-              <div className="slide-mono slide-caption font-bold tracking-[0.18em] text-primary">A SIMPLE IDEA → A NEW CREATION</div>
-              <div className="rounded-3xl border border-primary/15 bg-card p-7 shadow-sm">
-                <div className="slide-chrome mb-3 text-muted-foreground">YOUR PROMPT</div>
-                <p className="slide-body font-semibold">“Explain this idea with a simple example.”</p>
-              </div>
-              <div className="flex items-center gap-4 px-5" aria-hidden="true">
-                <div className="h-px flex-1 bg-primary/35" />
-                <span className="size-3 rounded-full bg-primary" />
-                <div className="h-px flex-1 bg-primary/35" />
-              </div>
-              <div className="rounded-3xl bg-primary p-8 text-primary-foreground shadow-lg">
-                <div className="slide-chrome mb-5 opacity-75">GENERATIVE AI</div>
-                <div className="grid grid-cols-3 gap-3">
-                  {[["Aa", "Text"], ["▧", "Images"], ["{ }", "Code"]].map(([symbol, label]) => (
-                    <div key={label} className="flex min-h-[118px] flex-col justify-between rounded-2xl bg-white/15 p-5">
-                      <span className="slide-mono slide-subtitle">{symbol}</span>
-                      <span className="slide-caption font-semibold">{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-7 flex items-center justify-between gap-8 border-t border-border pt-6">
-          <p className="slide-body font-bold">The prompt is the human touch that guides the creation.</p>
-          <span className="slide-mono slide-caption shrink-0 text-primary">IDEA <span aria-hidden="true">→</span> PROMPT <span aria-hidden="true">→</span> OUTPUT</span>
+        <div className="mt-7 border-t-2 border-primary/20 pt-6">
+          <p className="slide-subtitle font-bold text-primary">
+            Prompt Engineering and Beyond: The Human Touch that Powers Generative AI Success
+          </p>
         </div>
       </div>
     </SlideLayout>
