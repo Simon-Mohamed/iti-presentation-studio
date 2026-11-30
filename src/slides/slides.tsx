@@ -192,40 +192,6 @@ export const slides: SlideDef[] = [
       </SlideLayout>
     ),
   },
-
-{
-  title: "Generative AI & Prompt Engineering",
-  notes:
-    "Introduce Generative AI as a creative technology. Explain how it learns patterns from large datasets and transforms them into new content. Ask students to share examples of how they have used AI tools.",
-  render: (p) => (
-    <SlideLayout section="Introduction" page={p}>
-      <div className="flex h-full flex-col">
-        <Title kicker="The big picture">Generative AI & Prompt Engineering</Title>
-
-        <ul className="rise flex flex-1 flex-col justify-center gap-7">
-          {[
-            "Generative AI creates new content like text, images, and music from data.",
-            "It learns patterns from huge datasets to produce human-like output.",
-            "It’s revolutionizing fields from education to entertainment to software development.",
-            "Generative AI is not just smart—it’s creative.",
-            "With the right prompt, Generative AI can write, draw, or even code.",
-          ].map((point, index) => (
-            <li key={index} className="flex items-start gap-7">
-              <span className="mt-[15px] size-3 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-              <p className="slide-body-lg leading-[1.35]">{point}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-7 border-t-2 border-primary/20 pt-6">
-          <p className="slide-subtitle font-bold text-primary">
-            Prompt Engineering and Beyond: The Human Touch that Powers Generative AI Success
-          </p>
-        </div>
-      </div>
-    </SlideLayout>
-  ),
-},
   {
     title: "Part 1 — From AI to GenAI",
     notes: "انتقال للجزء الأول.",
@@ -272,8 +238,6 @@ export const slides: SlideDef[] = [
       </SlideLayout>
     ),
   },
-  mythVsRealitySlide,
-
   {
     title: "Evolution of AI",
     notes:
@@ -308,39 +272,39 @@ export const slides: SlideDef[] = [
     ),
   },
   {
-    title: "The story of AI",
-    notes: "من PDF صفحة 9: احكي المراحل كقصة من القواعد المكتوبة يدوياً لحد الذكاء اللي بيبدع.",
-    render: (p) => (
-      <SlideLayout section={"Timeline"} page={p}>
-        <Title kicker={"From logic to creativity"}>{"The story of AI"}</Title>
-        <div className="rise space-y-6">
-          {[["1950s — The idea begins", "Alan Turing asked: “Can machines think?” This question started the journey of AI."], ["1960s–1980s — Symbolic AI", "Hand-coded rules and logic. Good at specific problems, weak with uncertainty and complex data."], ["1990s–2000s — Machine Learning", "Machines started learning from data: better accuracy and more flexibility."], ["2010s — Deep Learning revolution", "Deeper networks and GPUs: understanding images, speech and language at scale."], ["2020s — Generative AI", "AI doesn't just understand — it creates."]].map(([t, d]) => (
-            <div key={t} className="border-l-[6px] border-primary pl-6">
-              <div className="slide-body font-bold">{t}</div>
-              <div className="slide-caption text-muted-foreground">{d}</div>
-            </div>
+  title: "Generative AI & Prompt Engineering",
+  notes:
+    "Introduce Generative AI as a creative technology. Explain how it learns patterns from large datasets and transforms them into new content. Ask students to share examples of how they have used AI tools.",
+  render: (p) => (
+    <SlideLayout section="Introduction" page={p}>
+      <div className="flex h-full flex-col">
+        <Title kicker="The big picture">Generative AI & Prompt Engineering</Title>
+
+        <ul className="rise flex flex-1 flex-col justify-center gap-7">
+          {[
+            "Generative AI creates new content like text, images, and music from data.",
+            "It learns patterns from huge datasets to produce human-like output.",
+            "It’s revolutionizing fields from education to entertainment to software development.",
+            "Generative AI is not just smart—it’s creative.",
+            "With the right prompt, Generative AI can write, draw, or even code.",
+          ].map((point, index) => (
+            <li key={index} className="flex items-start gap-7">
+              <span className="mt-[15px] size-3 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              <p className="slide-body-lg leading-[1.35]">{point}</p>
+            </li>
           ))}
+        </ul>
+
+        <div className="mt-7 border-t-2 border-primary/20 pt-6">
+          <p className="slide-subtitle font-bold text-primary">
+            Prompt Engineering and Beyond: The Human Touch that Powers Generative AI Success
+          </p>
         </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "More AI milestones",
-    notes: "معالم إضافية من التايم لاين في الـ PDF. عدّي عليها بسرعة.",
-    render: (p) => (
-      <SlideLayout section={"Timeline"} page={p}>
-        <Title kicker={"Timeline · continued"}>{"More milestones"}</Title>
-        <div className="rise grid grid-cols-4 gap-8">
-          {[["1968", "“2001: A Space Odyssey” is released."], ["2010", "The Dow Jones “flash crash”."], ["2011", "Apple introduces Siri on the iPhone 4s."], ["2014", "Amazon's Echo is released."], ["2016", "Partnership on AI is formed. Microsoft's Tay is released and quickly withdrawn."], ["2017", "DeepMind's NHS app test is found to have broken UK privacy law."], ["2018", "Cambridge Analytica scandal. Erica, a robot, becomes a news anchor in Japan."], ["2019", "Q, a genderless voice, is created."]].map(([t, d]) => (
-            <Card key={t} className="min-h-[300px]">
-              <div className="slide-subtitle text-primary">{t}</div>
-              <div className="slide-caption mt-4">{d}</div>
-            </Card>
-          ))}
-        </div>
-      </SlideLayout>
-    ),
-  },
+      </div>
+    </SlideLayout>
+  ),
+},
+  mythVsRealitySlide,
   {
     title: "Why do we need to know about Gen AI?",
     notes:
@@ -579,6 +543,72 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "Part 5 — Real world",
+    notes: "انتقال: إزاي الـ GenAI بيتحول لمنتجات حقيقية.",
+    render: (p) => SectionSlide(p, "05", "GenAI in the real world", "Startups, products — and your own projects."),
+  },
+  {
+    title: "GenAI startups & products",
+    notes:
+      "أمثلة لشركات حقيقية بنت منتجات على الـ GenAI، منها شركات عربية زي Velents. الرسالة: إنتوا كمان تقدروا تبنوا مشاريع تخرج على نفس الفكرة.",
+    render: (p) => (
+      <SlideLayout section="Real products" page={p}>
+        <Title kicker="Built on GenAI">Startups & real products</Title>
+        <div className="rise grid grid-cols-3 gap-7">
+          {[
+            ["Loop-x", "AI agents for different roles", "loop-x.co"],
+            ["Gemelo AI", "AI-twin video creator", "gemelo.ai"],
+            ["Alex (Apriora)", "AI recruitment interviews", "alex.com"],
+            ["Velents", "AI hiring & interviews", "velents.ai"],
+            ["Nancy AI", "AI interviewer & assessments", "nancy-ai.com"],
+            ["Mariana AI", "AI for medical documentation", "marianaai.com"],
+          ].map(([t, d, u]) => (
+            <Card key={t} className="min-h-[240px]">
+              <div className="slide-subtitle"><Linked>{t}</Linked></div>
+              <div className="slide-body mt-3 text-muted-foreground">{d}</div>
+              <div className="slide-caption slide-mono mt-5 text-primary">
+                <Ext href={LINKS[t]}>{u}</Ext>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "GenAI freelancing jobs",
+    notes: "أمثلة لعناوين شغل من الـ PDF. اسألهم: محتاجين تتعلموا إيه عشان تقدموا عليها؟",
+    render: (p) => (
+      <SlideLayout section={"Real opportunities"} page={p}>
+        <Title kicker={"Sample job posts"}>{"GenAI freelancing jobs"}</Title>
+        <div className="rise grid grid-cols-[1fr_520px] gap-10">
+          <Card>
+            <Tag><Linked>Upwork</Linked></Tag>
+            <ul className="slide-caption mt-8 list-disc space-y-3 pl-7">
+              <li>AI image generation and deepfake model creation</li>
+              <li>AI developer (RAG + LLM) + full stack</li>
+              <li>Next.js developer for SaaS integration with AI features</li>
+              <li>Developers for 5 AI agents</li>
+              <li>AI engineer for a medical RAG-based chatbot</li>
+              <li>GenAI engineer for modules of an astrology app</li>
+              <li>Create an AI agent using OpenAI, Google AI API or CrewAI</li>
+              <li>Full-stack developer with AI experience (Replit preferred)</li>
+              <li>AI agents for data analysis and digital advertising</li>
+              <li>Web app development with AI for Meta Ads management</li>
+            </ul>
+          </Card>
+          <Card>
+            <Tag>Khamsat & Mostaql</Tag>
+            <ul className="slide-body mt-8 space-y-6">
+              <li><Linked>Khamsat</Linked> — Gen AI services</li>
+              <li><Linked>Mostaql</Linked> — Gen AI projects</li>
+            </ul>
+          </Card>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Using AI responsibly",
     notes:
       "نقطة مهمة جداً للطلاب في ITI: استخدم الـ AI عشان تتعلم مش عشان تهرب من التعلم. لو بتسلّم assignment بالـ AI إنت بتضيّع فرصتك. في الشغل: اتأكد إن مسموح، وراجع كل حاجة.",
@@ -626,23 +656,6 @@ export const slides: SlideDef[] = [
             ["Token", "The unit models read & bill by. ≈ ¾ of an English word. 1,000 tokens ≈ 750 words."],
           ].map(([t, d]) => (
             <Card key={t} className="min-h-[250px]">
-              <div className="slide-subtitle text-primary">{t}</div>
-              <div className="slide-body mt-4">{d}</div>
-            </Card>
-          ))}
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "AI terms by example",
-    notes: "طبّق كل مصطلح على المثال. عدد التوكنز تقريبي وبيختلف حسب النموذج.",
-    render: (p) => (
-      <SlideLayout section={"Core terms"} page={p}>
-        <Title kicker={"See them in action"}>{"AI terms by example"}</Title>
-        <div className="rise grid grid-cols-2 gap-8">
-          {[["LLM", "Trained on massive text for language tasks: chatting, summarizing, translating. e.g. GPT-4, Llama, Claude."], ["Prompt", "“Write a bedtime story about a robot and a cat.”"], ["Completion", "“Once upon a time, a robot named Zeno found a lost cat in a scrapyard…”"], ["Tokens", "“ChatGPT is smart” ≈ 4 tokens. Most English words ≈ 1–2 tokens."]].map(([t, d]) => (
-            <Card key={t} className="min-h-[260px]">
               <div className="slide-subtitle text-primary">{t}</div>
               <div className="slide-body mt-4">{d}</div>
             </Card>
@@ -1438,110 +1451,6 @@ export const slides: SlideDef[] = [
     ),
   },
   {
-    title: "Prompting resources",
-    notes: "شجعهم يرجعوا للمصادر دي بعد المحاضرة.",
-    render: (p) => (
-      <SlideLayout section={"Cheatsheet"} page={p}>
-        <Title kicker={"Keep learning"}>{"Resources & examples"}</Title>
-        <div className="rise space-y-7">
-          {[["Prompting Guide", "https://www.promptingguide.ai/"], ["What is a prompt?", "https://llmnanban.akmmusai.pro/Introductory/What-is-a-prompt/"], ["OpenAI best practices", "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api"]].map(([t, u]) => (
-            <div key={u} className="border-l-[6px] border-primary pl-6">
-              <div className="slide-body font-bold">{t}</div>
-              <a href={u} target="_blank" rel="noreferrer" className="slide-caption slide-mono break-all text-primary">{u}</a>
-            </div>
-          ))}
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "Prompting is iterative",
-    notes: "أول إجابة نادراً ما تكون الأحسن. المحادثة دي عملية تكرار: اكتب، اقرا، حسّن، كرر. استخدم follow-ups زي 'make it shorter' أو 'add examples'.",
-    render: (p) => (
-      <SlideLayout tone="ink" section="Mindset" page={p}>
-        <div className="flex h-full flex-col justify-center">
-          <h2 className="slide-title-lg">
-            Your first prompt is a <span className="text-primary">draft</span>.
-          </h2>
-          <div className="rise mt-16 flex items-center gap-6">
-            {["Write", "Read output", "Refine", "Repeat"].map((s, i) => (
-              <div key={s} className="flex items-center gap-6">
-                <span className="slide-subtitle rounded-full border-4 border-primary px-10 py-5">{s}</span>
-                {i < 3 && <span className="slide-subtitle text-primary">→</span>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "Part 5 — Real world",
-    notes: "انتقال: إزاي الـ GenAI بيتحول لمنتجات حقيقية.",
-    render: (p) => SectionSlide(p, "05", "GenAI in the real world", "Startups, products — and your own projects."),
-  },
-  {
-    title: "GenAI startups & products",
-    notes:
-      "أمثلة لشركات حقيقية بنت منتجات على الـ GenAI، منها شركات عربية زي Velents. الرسالة: إنتوا كمان تقدروا تبنوا مشاريع تخرج على نفس الفكرة.",
-    render: (p) => (
-      <SlideLayout section="Real products" page={p}>
-        <Title kicker="Built on GenAI">Startups & real products</Title>
-        <div className="rise grid grid-cols-3 gap-7">
-          {[
-            ["Loop-x", "AI agents for different roles", "loop-x.co"],
-            ["Gemelo AI", "AI-twin video creator", "gemelo.ai"],
-            ["Alex (Apriora)", "AI recruitment interviews", "alex.com"],
-            ["Velents", "AI hiring & interviews", "velents.ai"],
-            ["Nancy AI", "AI interviewer & assessments", "nancy-ai.com"],
-            ["Mariana AI", "AI for medical documentation", "marianaai.com"],
-          ].map(([t, d, u]) => (
-            <Card key={t} className="min-h-[240px]">
-              <div className="slide-subtitle"><Linked>{t}</Linked></div>
-              <div className="slide-body mt-3 text-muted-foreground">{d}</div>
-              <div className="slide-caption slide-mono mt-5 text-primary">
-                <Ext href={LINKS[t]}>{u}</Ext>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "GenAI freelancing jobs",
-    notes: "أمثلة لعناوين شغل من الـ PDF. اسألهم: محتاجين تتعلموا إيه عشان تقدموا عليها؟",
-    render: (p) => (
-      <SlideLayout section={"Real opportunities"} page={p}>
-        <Title kicker={"Sample job posts"}>{"GenAI freelancing jobs"}</Title>
-        <div className="rise grid grid-cols-[1fr_520px] gap-10">
-          <Card>
-            <Tag><Linked>Upwork</Linked></Tag>
-            <ul className="slide-caption mt-8 list-disc space-y-3 pl-7">
-              <li>AI image generation and deepfake model creation</li>
-              <li>AI developer (RAG + LLM) + full stack</li>
-              <li>Next.js developer for SaaS integration with AI features</li>
-              <li>Developers for 5 AI agents</li>
-              <li>AI engineer for a medical RAG-based chatbot</li>
-              <li>GenAI engineer for modules of an astrology app</li>
-              <li>Create an AI agent using OpenAI, Google AI API or CrewAI</li>
-              <li>Full-stack developer with AI experience (Replit preferred)</li>
-              <li>AI agents for data analysis and digital advertising</li>
-              <li>Web app development with AI for Meta Ads management</li>
-            </ul>
-          </Card>
-          <Card>
-            <Tag>Khamsat & Mostaql</Tag>
-            <ul className="slide-body mt-8 space-y-6">
-              <li><Linked>Khamsat</Linked> — Gen AI services</li>
-              <li><Linked>Mostaql</Linked> — Gen AI projects</li>
-            </ul>
-          </Card>
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
     title: "Part 6 — Limits & safety",
     notes: "انتقال: الجزء الأخير ومهم جداً.",
     render: (p) => SectionSlide(p, "06", "Limits, security & privacy", "Powerful tools need careful hands."),
@@ -1606,6 +1515,27 @@ export const slides: SlideDef[] = [
             <p className="slide-body mt-12 opacity-90">
               Golden rule: if you wouldn't post it publicly, don't paste it.
             </p>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Prompting is iterative",
+    notes: "أول إجابة نادراً ما تكون الأحسن. المحادثة دي عملية تكرار: اكتب، اقرا، حسّن، كرر. استخدم follow-ups زي 'make it shorter' أو 'add examples'.",
+    render: (p) => (
+      <SlideLayout tone="ink" section="Mindset" page={p}>
+        <div className="flex h-full flex-col justify-center">
+          <h2 className="slide-title-lg">
+            Your first prompt is a <span className="text-primary">draft</span>.
+          </h2>
+          <div className="rise mt-16 flex items-center gap-6">
+            {["Write", "Read output", "Refine", "Repeat"].map((s, i) => (
+              <div key={s} className="flex items-center gap-6">
+                <span className="slide-subtitle rounded-full border-4 border-primary px-10 py-5">{s}</span>
+                {i < 3 && <span className="slide-subtitle text-primary">→</span>}
+              </div>
+            ))}
           </div>
         </div>
       </SlideLayout>
