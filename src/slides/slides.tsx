@@ -61,7 +61,7 @@ export const slides: SlideDef[] = [
       </SlideLayout>
     ),
   },
-  // --- SLIDE 03 (MaharaTech Talks Resources - PDF p.3) ---
+    // --- SLIDE 03 (MaharaTech Talks Resources - PDF p.3) ---
   {
     title: "MaharaTech Talks Resources",
     notes:
@@ -93,219 +93,116 @@ export const slides: SlideDef[] = [
       </SlideLayout>
     ),
   },
-  {
-    title: "Generative AI & Prompt Engineering",
-    notes:
-      "Introduce Generative AI as a creative technology. Explain how it learns patterns from large datasets and transforms them into new content. Ask students to share examples of how they have used AI tools.",
-    render: (p) => (
-      <SlideLayout section="Introduction" page={p}>
-        <div className="flex h-full flex-col">
-          <Title kicker="The big picture">Generative AI & Prompt Engineering</Title>
 
-          <div className="rise grid flex-1 grid-cols-[1.2fr_0.8fr] items-center gap-12">
-            {/* Left: Main content */}
-            <div>
-              <ul className="slide-body-lg space-y-7 leading-relaxed">
-                <li>
-                  <span className="mr-3 text-primary">•</span>
-                  Generative AI creates new content like text, images, and music from data.
-                </li>
+{
+  title: "Generative AI & Prompt Engineering",
+  notes:
+    "Introduce Generative AI as a creative technology. Explain how it learns patterns from large datasets and transforms them into new content. Ask students to share examples of how they have used AI tools.",
+  render: (p) => (
+    <SlideLayout section="Introduction" page={p}>
+      <div className="flex h-full flex-col">
+        <Title kicker="The big picture">
+          Generative AI & Prompt Engineering
+        </Title>
 
-                <li>
-                  <span className="mr-3 text-primary">•</span>
-                  It learns patterns from huge datasets to produce human-like output.
-                </li>
+        <div className="rise grid flex-1 grid-cols-[1.2fr_0.8fr] items-center gap-12">
 
-                <li>
-                  <span className="mr-3 text-primary">•</span>
-                  It's revolutionizing fields from education to entertainment to software development.
-                </li>
+          {/* Left: Main content */}
+          <div>
+            <ul className="slide-body-lg space-y-7 leading-relaxed">
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                Generative AI creates new content like text, images,
+                and music from data.
+              </li>
 
-                <li>
-                  <span className="mr-3 text-primary">•</span>
-                  Generative AI is not just smart —
-                  <span className="font-bold text-primary"> it's creative.</span>
-                </li>
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                It learns patterns from huge datasets to produce
+                human-like output.
+              </li>
 
-                <li>
-                  <span className="mr-3 text-primary">•</span>
-                  With the right prompt, Generative AI can write, draw, or even code.
-                </li>
-              </ul>
-            </div>
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                It's revolutionizing fields from education to
+                entertainment to software development.
+              </li>
 
-            {/* Right: Visual element */}
-            <div className="flex items-center justify-center">
-              <div
-                className="relative flex aspect-square w-full max-w-[540px]
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                Generative AI is not just smart —
+                <span className="font-bold text-primary">
+                  {" "}it's creative.
+                </span>
+              </li>
+
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                With the right prompt, Generative AI can write,
+                draw, or even code.
+              </li>
+            </ul>
+          </div>
+
+          {/* Right: Visual element */}
+          <div className="flex items-center justify-center">
+            <div className="relative flex aspect-square w-full max-w-[540px]
               items-center justify-center rounded-[40px]
-              bg-primary-soft"
-              >
-                <div
-                  className="absolute left-8 top-10 rounded-2xl
-                bg-card px-6 py-4 shadow-lg"
-                >
-                  <span className="slide-caption text-primary font-bold">Text</span>
-                </div>
+              bg-primary-soft">
 
-                <div
-                  className="absolute right-8 top-24 rounded-2xl
-                bg-card px-6 py-4 shadow-lg"
-                >
-                  <span className="slide-caption text-primary font-bold">Images</span>
-                </div>
+              <div className="absolute left-8 top-10 rounded-2xl
+                bg-card px-6 py-4 shadow-lg">
+                <span className="slide-caption text-primary font-bold">
+                  Text
+                </span>
+              </div>
 
-                <div
-                  className="absolute bottom-16 left-10 rounded-2xl
-                bg-card px-6 py-4 shadow-lg"
-                >
-                  <span className="slide-caption text-primary font-bold">Code</span>
-                </div>
+              <div className="absolute right-8 top-24 rounded-2xl
+                bg-card px-6 py-4 shadow-lg">
+                <span className="slide-caption text-primary font-bold">
+                  Images
+                </span>
+              </div>
 
-                <div className="flex flex-col items-center">
-                  <div
-                    className="flex h-48 w-48 items-center
+              <div className="absolute bottom-16 left-10 rounded-2xl
+                bg-card px-6 py-4 shadow-lg">
+                <span className="slide-caption text-primary font-bold">
+                  Code
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <div className="flex h-48 w-48 items-center
                   justify-center rounded-[48px] bg-primary
-                  text-[100px] shadow-xl"
-                  >
-                    🤖
-                  </div>
+                  text-[100px] shadow-xl">
+                  🤖
+                </div>
 
-                  <div className="slide-subtitle mt-8 font-bold">Generative AI</div>
+                <div className="slide-subtitle mt-8 font-bold">
+                  Generative AI
+                </div>
 
-                  <div className="slide-caption mt-2 text-muted-foreground">Turning ideas into creations</div>
+                <div className="slide-caption mt-2 text-muted-foreground">
+                  Turning ideas into creations
                 </div>
               </div>
+
             </div>
           </div>
-
-          {/* Bottom takeaway */}
-          <div className="mt-8 border-t border-border pt-7 text-center">
-            <p className="slide-subtitle font-bold text-primary">
-              Prompt Engineering and Beyond: It's the Human Touch that Powers Generative AI Success.
-            </p>
-          </div>
         </div>
-      </SlideLayout>
-    ),
-  },
-  // --- NEW SLIDE: Why do we need to know about Gen AI? ---
-  {
-    title: "Why do we need to know about Gen AI?",
-    notes:
-      "اطرح السؤال ده على الطلاب قبل الانتقال لمين المفروض يتعلم Gen AI. خلّيهم يقولوا ليه مهم نفهمه مش بس نستخدمه عشوائياً.",
-    render: (p) => (
-      <SlideLayout tone="ink" section="Why it matters" page={p}>
-        <div className="rise flex h-full flex-col justify-center">
-          <div className="slide-kicker text-primary">Core question</div>
-          <p className="slide-title-lg mt-6 max-w-[1500px]">
-            Why do we need to know about <span className="text-primary">Gen AI</span>?
-          </p>
-          <div className="mt-10 h-[6px] w-[180px] rounded bg-primary" />
-          <p className="slide-body-lg mt-10 max-w-[1250px] opacity-75">
-            Understanding how it works, where it shines, and where it fails is the difference between blind copy-paste
-            and real leverage.
+
+        {/* Bottom takeaway */}
+        <div className="mt-8 border-t border-border pt-7 text-center">
+          <p className="slide-subtitle font-bold text-primary">
+            Prompt Engineering and Beyond:
+            {" "}It's the Human Touch that Powers Generative AI Success.
           </p>
         </div>
-      </SlideLayout>
-    ),
-  },
-  // --- NEW SLIDE: Who should learn about Gen AI? ---
-  {
-    title: "Who should learn about Gen AI?",
-    notes:
-      "وضّح إن تعلم Gen AI مش مقتصر على بتوع الـ AI بس: مطوري الـ AI بيصمموا ويحسّنوا النماذج، مطوري البرمجيات بيزودوا إنتاجيتهم ويبنوا تطبيقات بـ APIs، والجميع محتاج يفهم الأساسيات عشان يواكب سوق العمل.",
-    render: (p) => (
-      <SlideLayout section="Audience & Relevance" page={p}>
-        <Title kicker="Across roles and industries">Who should learn about Gen AI?</Title>
+      </div>
+    </SlideLayout>
+  ),
+},
 
-        <div className="rise grid grid-cols-[1.35fr_0.65fr] items-center gap-10">
-          <div className="space-y-6">
-            <Card className="p-7">
-              <div className="flex items-center justify-between">
-                <span className="slide-subtitle font-bold text-primary">AI / Machine Learning Developers</span>
-                <Tag>Build & Refine</Tag>
-              </div>
-              <ul className="slide-body mt-4 space-y-2 text-muted-foreground">
-                <li>
-                  <span className="mr-2 font-bold text-primary">•</span>
-                  Design and refine Generative AI models to create more intelligent and efficient AI-driven solutions.
-                </li>
-              </ul>
-            </Card>
-
-            <Card className="p-7">
-              <div className="flex items-center justify-between">
-                <span className="slide-subtitle font-bold text-primary">Software Developers</span>
-                <Tag>Productivity & APIs</Tag>
-              </div>
-              <ul className="slide-body mt-4 space-y-2 text-muted-foreground">
-                <li>
-                  <span className="mr-2 font-bold text-primary">•</span>
-                  Utilize AI tools to enhance productivity in development tasks.
-                </li>
-                <li>
-                  <span className="mr-2 font-bold text-primary">•</span>
-                  Leverage Generative AI APIs to build AI-powered applications.
-                </li>
-              </ul>
-            </Card>
-
-            <Card className="border-primary p-7">
-              <div className="flex items-center justify-between">
-                <span className="slide-subtitle font-bold text-primary">Everyone</span>
-                <Tag>Everyday Leverage</Tag>
-              </div>
-              <ul className="slide-body mt-4 space-y-2 text-muted-foreground">
-                <li>
-                  <span className="mr-2 font-bold text-primary">•</span>
-                  In today's AI-centric world, it's crucial for individuals across all professions to grasp the basics of
-                  Generative AI and incorporate AI tools into their workflows to boost productivity.
-                </li>
-              </ul>
-            </Card>
-          </div>
-
-          <Card className="flex h-full min-h-[540px] flex-col justify-between p-8">
-            <div className="slide-caption slide-mono font-bold text-primary">SPECTRUM OF ADOPTION</div>
-
-            <div className="my-6 grid grid-cols-3 gap-4 text-center">
-              <div className="flex flex-col items-center rounded-2xl bg-primary-soft p-4">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/15 text-4xl">
-                  🧠
-                </div>
-                <div className="slide-caption mt-4 font-bold text-primary-deep">AI / ML Devs</div>
-                <div className="mt-1 text-sm text-muted-foreground">Model craft</div>
-              </div>
-
-              <div className="flex flex-col items-center rounded-2xl bg-primary-soft p-4">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/15 text-4xl">
-                  💻
-                </div>
-                <div className="slide-caption mt-4 font-bold text-primary-deep">Software Devs</div>
-                <div className="mt-1 text-sm text-muted-foreground">Apps & speed</div>
-              </div>
-
-              <div className="flex flex-col items-center rounded-2xl bg-primary-soft p-4">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/15 text-4xl">
-                  🌍
-                </div>
-                <div className="slide-caption mt-4 font-bold text-primary-deep">Everyone</div>
-                <div className="mt-1 text-sm text-muted-foreground">Daily workflows</div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-muted/50 p-5">
-              <div className="slide-caption font-bold">Key takeaway</div>
-              <p className="slide-caption mt-1 text-muted-foreground">
-                From training models to integrating APIs to everyday work — Gen AI meets you where you are.
-              </p>
-            </div>
-          </Card>
-        </div>
-      </SlideLayout>
-    ),
-  },
   // --- SLIDE 07 (AI: Myth vs Reality) ---
   {
     title: "AI: Myth vs. Reality",
@@ -313,9 +210,12 @@ export const slides: SlideDef[] = [
       "ناقش مع الطلاب الخرافات الثمانية. وضّح أن GenAI أداة قوية لكنها ليست واعية أو معصومة من الخطأ. ركّز على أهمية المهارات البشرية، كتابة الـ prompts الجيدة، والتحقق من المخرجات قبل استخدامها.",
     render: (p) => (
       <SlideLayout section="Grounding" page={p}>
-        <Title kicker="Separating Hype From Reality">AI: Myth vs. Reality</Title>
+        <Title kicker="Separating Hype From Reality">
+          AI: Myth vs. Reality
+        </Title>
 
         <div className="rise grid grid-cols-2 gap-7">
+
           {/* MYTHS */}
           <div className="slide-card p-6 space-y-4">
             <div className="slide-subtitle font-bold text-destructive border-b border-border pb-3">
@@ -324,23 +224,35 @@ export const slides: SlideDef[] = [
 
             <div className="space-y-4">
               {[
-                ["Generative AI is always correct.", "It understands like a human."],
-                ["GenAI can think or feel.", "It creates completely original content."],
-                ["Anyone can use GenAI without skill.", "It will replace all human jobs."],
-                ["AI-generated content is always safe to use.", "Only tech experts can use it."],
-              ]
-                .flat()
-                .map((myth, i) => (
-                  <div
-                    key={i}
-                    className="flex gap-3 border-b border-border/60 pb-3 last:border-0"
-                  >
-                    <span className="font-bold text-destructive shrink-0">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <p className="slide-caption font-medium">{myth}</p>
-                  </div>
-                ))}
+                [
+                  "Generative AI is always correct.",
+                  "It understands like a human.",
+                ],
+                [
+                  "GenAI can think or feel.",
+                  "It creates completely original content.",
+                ],
+                [
+                  "Anyone can use GenAI without skill.",
+                  "It will replace all human jobs.",
+                ],
+                [
+                  "AI-generated content is always safe to use.",
+                  "Only tech experts can use it.",
+                ],
+              ].flat().map((myth, i) => (
+                <div
+                  key={i}
+                  className="flex gap-3 border-b border-border/60 pb-3 last:border-0"
+                >
+                  <span className="font-bold text-destructive shrink-0">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="slide-caption font-medium">
+                    {myth}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -368,15 +280,20 @@ export const slides: SlideDef[] = [
                   <span className="font-bold text-primary shrink-0">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="slide-caption">{reality}</p>
+                  <p className="slide-caption">
+                    {reality}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
+
         </div>
       </SlideLayout>
     ),
   },
+
+  
   {
     title: "Why are we here?",
     notes:
@@ -459,21 +376,9 @@ export const slides: SlideDef[] = [
           </div>
           <div className="rise space-y-7">
             {[
-              [
-                "Artificial Intelligence",
-                "Machines mimicking human intelligence — reasoning, learning, problem solving.",
-                "A customer-service chatbot",
-              ],
-              [
-                "Machine Learning",
-                "Learns from data instead of being explicitly programmed.",
-                "Netflix recommendations",
-              ],
-              [
-                "Deep Learning",
-                "Multi-layer neural networks for images, speech and text.",
-                "Face unlock on your phone",
-              ],
+              ["Artificial Intelligence", "Machines mimicking human intelligence — reasoning, learning, problem solving.", "A customer-service chatbot"],
+              ["Machine Learning", "Learns from data instead of being explicitly programmed.", "Netflix recommendations"],
+              ["Deep Learning", "Multi-layer neural networks for images, speech and text.", "Face unlock on your phone"],
               ["Generative AI", "Creates new content — text, images, audio, code.", "ChatGPT drafting an email"],
             ].map(([t, d, e]) => (
               <div key={t} className="border-l-[6px] border-primary pl-8">
@@ -590,29 +495,17 @@ export const slides: SlideDef[] = [
           <Card>
             <Tag>As a student / learner</Tag>
             <ul className="slide-body mt-8 space-y-5">
-              <li>
-                <span className="font-bold text-good">✓</span> Explanations, self-testing, research
-              </li>
-              <li>
-                <span className="font-bold text-primary">✕</span> Assignments & topics you're still learning
-              </li>
-              <li>
-                <span className="font-bold text-good">✓</span> Build skills that work with <i>and</i> without AI
-              </li>
+              <li><span className="font-bold text-good">✓</span> Explanations, self-testing, research</li>
+              <li><span className="font-bold text-primary">✕</span> Assignments & topics you're still learning</li>
+              <li><span className="font-bold text-good">✓</span> Build skills that work with <i>and</i> without AI</li>
             </ul>
           </Card>
           <Card>
             <Tag>In a job / freelancing</Tag>
             <ul className="slide-body mt-8 space-y-5">
-              <li>
-                <span className="font-bold text-good">✓</span> Check which tools are permitted
-              </li>
-              <li>
-                <span className="font-bold text-good">✓</span> Boost productivity — review everything
-              </li>
-              <li>
-                <span className="font-bold text-primary">✕</span> Rely on AI for tasks you know nothing about
-              </li>
+              <li><span className="font-bold text-good">✓</span> Check which tools are permitted</li>
+              <li><span className="font-bold text-good">✓</span> Boost productivity — review everything</li>
+              <li><span className="font-bold text-primary">✕</span> Rely on AI for tasks you know nothing about</li>
             </ul>
           </Card>
         </div>
@@ -633,10 +526,7 @@ export const slides: SlideDef[] = [
         <Title>The four words you need first</Title>
         <div className="rise grid grid-cols-2 gap-8">
           {[
-            [
-              "LLM",
-              "Large Language Model — trained on massive text to understand and generate human-like language.",
-            ],
+            ["LLM", "Large Language Model — trained on massive text to understand and generate human-like language."],
             ["Prompt", "The input you give the model to guide what it generates."],
             ["Completion", "The model's output — its attempt to answer or continue your prompt."],
             ["Token", "The unit models read & bill by. ≈ ¾ of an English word. 1,000 tokens ≈ 750 words."],
@@ -692,21 +582,9 @@ export const slides: SlideDef[] = [
         <Title>Beyond text chat</Title>
         <div className="rise grid grid-cols-3 gap-8">
           {[
-            [
-              "Multi-modal models",
-              "Understand and generate text, images, audio and video together.",
-              "Snap a photo of a bug → get the fix",
-            ],
-            [
-              "RAG",
-              "Retrieval-Augmented Generation: fetch your documents first, then answer from them.",
-              "An open-book exam — fewer hallucinations",
-            ],
-            [
-              "Fine-tuning",
-              "Further train a model on specialised data to adapt its style or domain.",
-              "Onboarding an employee to your company",
-            ],
+            ["Multi-modal models", "Understand and generate text, images, audio and video together.", "Snap a photo of a bug → get the fix"],
+            ["RAG", "Retrieval-Augmented Generation: fetch your documents first, then answer from them.", "An open-book exam — fewer hallucinations"],
+            ["Fine-tuning", "Further train a model on specialised data to adapt its style or domain.", "Onboarding an employee to your company"],
           ].map(([t, d, a]) => (
             <Card key={t} className="flex min-h-[560px] flex-col">
               <div className="slide-subtitle text-primary">{t}</div>
@@ -815,6 +693,560 @@ export const slides: SlideDef[] = [
               </ul>
             </Card>
           ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "ChatGPT Study mode",
+    notes:
+      "Study mode في ChatGPT بدل ما يديك الإجابة على طول، بيسألك أسئلة ويرشدك خطوة بخطوة زي المدرس الخصوصي. ده الاستخدام المثالي للطالب. البدائل: Guided Learning في Gemini، و Learning mode في Claude. اعمل demo لايف لو أمكن.",
+    render: (p) => (
+      <SlideLayout section="For learners" page={p}>
+        <div className="grid h-full grid-cols-[1fr_820px] gap-16">
+          <div>
+            <Title kicker="Your personal tutor">ChatGPT “Study & Learn” mode</Title>
+            <p className="slide-body-lg">
+              Instead of handing you the answer, it <span className="hl font-bold">asks questions</span>, gives hints
+              and checks your understanding step by step.
+            </p>
+            <div className="slide-body mt-10 text-muted-foreground">Alternatives</div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Tag>Gemini · Guided Learning</Tag>
+              <Tag>Claude · Learning mode</Tag>
+              <Tag>DeepSeek</Tag>
+            </div>
+          </div>
+          <div className="slide-card space-y-6 p-10">
+            <div className="slide-caption ml-auto w-fit max-w-[600px] rounded-3xl bg-primary px-7 py-5 text-primary-foreground">
+              Explain recursion to me.
+            </div>
+            <div className="slide-caption max-w-[640px] rounded-3xl bg-muted px-7 py-5">
+              Sure! First — have you ever stood between two mirrors? What did you see?
+            </div>
+            <div className="slide-caption ml-auto w-fit max-w-[600px] rounded-3xl bg-primary px-7 py-5 text-primary-foreground">
+              Lots of copies of myself, getting smaller.
+            </div>
+            <div className="slide-caption max-w-[640px] rounded-3xl bg-muted px-7 py-5">
+              Exactly. Now, what do you think makes it <b>stop</b>? That's the idea of a “base case”…
+            </div>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Capabilities",
+    notes: "عدّي عليهم بسرعة، واطلب من كل طالب يختار قدرة ويقول هيستخدمها في إيه.",
+    render: (p) => (
+      <SlideLayout section="What can it do?" page={p}>
+        <Title>AI tool capabilities</Title>
+        <div className="rise grid grid-cols-4 gap-6">
+          {[
+            "Text generation",
+            "Conversational AI",
+            "Sentiment analysis",
+            "Translation",
+            "Question answering",
+            "Content creation",
+            "Text classification",
+            "Code generation",
+          ].map((t, i) => (
+            <div key={t} className={`rounded-[28px] p-8 ${i % 3 === 0 ? "bg-primary text-primary-foreground" : "slide-card"}`}>
+              <div className="slide-mono slide-caption opacity-70">{String(i + 1).padStart(2, "0")}</div>
+              <div className="slide-body mt-12 font-bold">{t}</div>
+            </div>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Part 4 — Prompt engineering",
+    notes: "انتقال لأهم جزء: الـ Prompt Engineering.",
+    render: (p) => SectionSlide(p, "04", "Prompt engineering", "The art and science of talking to AI."),
+  },
+  {
+    title: "What is prompt engineering?",
+    notes:
+      "قاعدة Garbage in, garbage out. جودة الإجابة = جودة السؤال. العناصر الأساسية: الوضوح، السياق، والإبداع. التحدي: توازن بين إنك تكون محدد جداً وإنك تسيب مساحة.",
+    render: (p) => (
+      <SlideLayout section="Prompt engineering" page={p}>
+        <Title kicker="Definition">The art & science of crafting inputs</Title>
+        <p className="slide-body-lg max-w-[1500px]">
+          Prompt engineering is structuring instructions so an AI model produces the{" "}
+          <span className="hl font-bold">accurate, relevant and useful</span> output you actually want.
+        </p>
+        <div className="rise mt-14 grid grid-cols-3 gap-8">
+          {[
+            ["Clarity", "Clear, concise instructions"],
+            ["Context", "Relevant background information"],
+            ["Creativity", "Prompts that unlock insight"],
+          ].map(([t, d]) => (
+            <Card key={t}>
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-3 text-muted-foreground">{d}</div>
+            </Card>
+          ))}
+        </div>
+        <div className="slide-subtitle slide-mono absolute bottom-0 left-0">
+          Garbage in → <span className="hl">garbage out</span>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Elements of a prompt",
+    notes:
+      "فكّك الـ prompt قدامهم بالألوان: Instruction = المطلوب، Context = الخلفية، Input = البيانات، Output indicator = شكل الناتج. مش لازم كلهم في كل prompt، بس كل ما تزوّد كل ما الناتج يتحسن.",
+    render: (p) => (
+      <SlideLayout section="Anatomy" page={p}>
+        <Title>The 4 elements of a prompt</Title>
+        <div className="grid grid-cols-[1fr_640px] gap-12">
+          <div className="slide-prompt slide-body p-12 leading-[1.6]">
+            <span className="rounded bg-primary px-2">Summarise the customer reviews below</span>{" "}
+            <span className="underline decoration-primary decoration-4 underline-offset-8">
+              for our product team, who want to know what to fix next.
+            </span>
+            <br />
+            <span className="opacity-70">### Reviews: “Battery dies fast…” “Love the camera…”</span>
+            <br />
+            <span className="italic text-primary">Return a table: Issue | Frequency | Priority.</span>
+          </div>
+          <div className="rise space-y-6">
+            {[
+              ["Instruction", "The task to perform"],
+              ["Context", "Background that steers the answer"],
+              ["Input data", "The content to work on"],
+              ["Output indicator", "Format & type of the result"],
+            ].map(([t, d]) => (
+              <div key={t} className="border-l-[6px] border-primary pl-6">
+                <div className="slide-body font-bold">{t}</div>
+                <div className="slide-caption text-muted-foreground">{d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Bad vs good prompt",
+    notes:
+      "اقرا الـ prompt الوحش واسألهم: النموذج يعرف إيه عنك؟ ولا حاجة. بعدين الـ prompt الكويس. الفرق: دور، جمهور، مدة، شكل، قيود. اطلب منهم يجربوها لايف.",
+    render: (p) => (
+      <SlideLayout section="Before → after" page={p}>
+        <Title>Same need. Different results.</Title>
+        <div className="rise grid grid-cols-2 gap-10">
+          <div>
+            <div className="slide-body mb-5 font-bold text-muted-foreground">✕ Vague</div>
+            <Prompt label="BAD">Make me a study plan for JavaScript.</Prompt>
+          </div>
+          <div>
+            <div className="slide-body mb-5 font-bold text-primary">✓ Engineered</div>
+            <Prompt label="GOOD">
+              Act as a senior JavaScript mentor. I'm an ITI trainee who knows HTML/CSS but not JS. Create a{" "}
+              <b>4-week plan</b>, 2 hours/day, focused on DOM & async. Format as a table: Week | Topics | Mini-project.
+              End with 3 resources.
+            </Prompt>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Zero-shot vs few-shot",
+    notes:
+      "Zero-shot: بتطلب من غير أمثلة، والنموذج يعتمد على معرفته العامة. Few-shot: بتديله 2–3 أمثلة عشان يفهم الشكل أو الأسلوب. مفيد في التصنيف وتحليل المشاعر أو لو عاوز format معين.",
+    render: (p) => (
+      <SlideLayout section="Techniques" page={p}>
+        <div className="grid h-full grid-cols-2 gap-12">
+          <div>
+            <Title kicker="Technique 1">Zero-shot</Title>
+            <p className="slide-body mb-8">No examples — the model relies on what it already knows.</p>
+            <Prompt>
+              Translate 'Hello, how are you?' into French.
+              <br />
+              <br />
+              Summarize this article in 3 bullet points.
+            </Prompt>
+          </div>
+          <div>
+            <Title kicker="Technique 2">Few-shot</Title>
+            <p className="slide-body mb-8">Show a few examples so it learns the format or pattern.</p>
+            <Prompt>
+              “Great service!” → Positive
+              <br />
+              “Order arrived broken.” → Negative
+              <br />
+              “It's okay, I guess.” → Neutral
+              <br />
+              “Fast delivery, will buy again!” → <span className="text-primary">?</span>
+            </Prompt>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Few-shot — real example",
+    notes: "مثال من الـ PDF: توليد أسئلة إنترفيو بأسلوب الأمثلة. وضّح إن الأمثلة حددت النوع (Technical/Behavioral) والشكل.",
+    render: (p) => (
+      <SlideLayout section="Techniques · Few-shot" page={p}>
+        <Title kicker="Example">Generating interview questions</Title>
+        <Prompt>
+          Generate interview questions for a [Software Developer] role with an emphasis on [backend development].
+          <br />
+          <br />
+          Example 1: 'Can you explain the difference between REST and SOAP APIs?' — <b>Technical</b>
+          <br />
+          Example 2: 'Describe a situation where you had to optimize a slow database query.' — <b>Behavioral</b>
+          <br />
+          <br />
+          Now create questions related to [design patterns] and [database optimization] for the role.
+        </Prompt>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Chain of Thought",
+    notes:
+      "CoT: بنخلي النموذج 'يفكر بصوت عالي' خطوة بخطوة. مفيد في الرياضيات والمنطق والتخطيط. أبسط شكل: أضف 'Let's think step by step'. الـ Reasoning models بتعمل ده تلقائي.",
+    render: (p) => (
+      <SlideLayout section="Techniques" page={p}>
+        <Title kicker="Technique 3 · CoT">Chain of Thought</Title>
+        <div className="grid grid-cols-[1fr_1fr] gap-12">
+          <div>
+            <p className="slide-body-lg">
+              Lead the model through <span className="hl font-bold">step-by-step reasoning</span> — make it “think
+              aloud”.
+            </p>
+            <p className="slide-body mt-6 text-muted-foreground">Best for maths, logic puzzles and detailed planning.</p>
+            <div className="slide-subtitle slide-mono mt-12 text-primary">“Let's think step by step.”</div>
+          </div>
+          <Prompt>
+            Outline the steps to increase sales of a new smartphone.
+            <br />→ Begin by identifying the target market.
+            <br />→ Then think about key features that appeal to it.
+            <br />→ Next, consider effective marketing strategies.
+            <br />→ Finally, detail sales channels and promotions.
+          </Prompt>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "RTF framework",
+    notes:
+      "RTF من أشهر وأبسط الأطر: Role (العب دور مين)، Task (المطلوب)، Format (شكل الناتج). نصيحة: ابدأ بيه دايماً لو مش عارف تكتب prompt.",
+    render: (p) => (
+      <SlideLayout section="Frameworks" page={p}>
+        <Title kicker="Framework 1">RTF — Role · Task · Format</Title>
+        <div className="rise mb-12 grid grid-cols-3 gap-8">
+          {[
+            ["R", "Role", "Who should the AI be?"],
+            ["T", "Task", "What exactly should it do?"],
+            ["F", "Format", "How should the output look?"],
+          ].map(([l, t, d]) => (
+            <div key={l} className="flex items-center gap-7">
+              <span className="slide-title-lg flex h-[150px] w-[150px] shrink-0 items-center justify-center rounded-[32px] bg-primary text-primary-foreground">
+                {l}
+              </span>
+              <div>
+                <div className="slide-subtitle">{t}</div>
+                <div className="slide-caption text-muted-foreground">{d}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <Prompt>
+          <span className="text-primary">[R]</span> Act as a skilled Java developer.{" "}
+          <span className="text-primary">[T]</span> Write a script that extracts data from CSV files and summarises it
+          into a report. <span className="text-primary">[F]</span> Output a code snippet with comments explaining each
+          step.
+        </Prompt>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "RISEN framework",
+    notes:
+      "RISEN للمهام المعقدة: Role، Instructions، Steps، End goal، Narrowing (القيود). مثالي لخطط البيزنس، الأبحاث، المقالات الطويلة.",
+    render: (p) => (
+      <SlideLayout section="Frameworks" page={p}>
+        <Title kicker="Framework 2 · for complex tasks">RISEN</Title>
+        <div className="rise mb-10 grid grid-cols-5 gap-5">
+          {[
+            ["R", "Role"],
+            ["I", "Instructions"],
+            ["S", "Steps"],
+            ["E", "End goal"],
+            ["N", "Narrowing"],
+          ].map(([l, t]) => (
+            <div key={l} className="rounded-[28px] bg-primary p-7 text-primary-foreground">
+              <div className="slide-title">{l}</div>
+              <div className="slide-body mt-2">{t}</div>
+            </div>
+          ))}
+        </div>
+        <Prompt>
+          Act as a [Marketing Strategist]. Develop a [comprehensive marketing strategy] for a new eco-friendly household
+          product. Begin by [identifying the target audience], then [create a messaging strategy], next [choose the best
+          channels], finally [outline a launch plan with a timeline]. Ensure it [focuses on eco-conscious consumers].
+        </Prompt>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "RaR & Emotion prompting",
+    notes:
+      "RaR: اطلب منه يعيد صياغة سؤالك ويوسعه قبل ما يجاوب — بيقلل سوء الفهم. Emotion prompting: أبحاث لقت إن عبارات زي 'This is very important to my career' بتحسن النتائج شوية. خليها بنبرة خفيفة مع الطلاب.",
+    render: (p) => (
+      <SlideLayout section="Advanced techniques" page={p}>
+        <div className="grid h-full grid-cols-2 gap-12">
+          <div>
+            <Title kicker="Technique 4">Rephrase & Respond</Title>
+            <p className="slide-body mb-8">
+              The model first rephrases & expands your question, then answers — closing the gap between how humans and
+              LLMs read a request. Combine it with CoT.
+            </p>
+            <Prompt>{"{your question}"}<br />Rephrase and expand the question, then respond.</Prompt>
+          </div>
+          <div>
+            <Title kicker="Technique 5">Emotion prompting</Title>
+            <p className="slide-body mb-8">Emotional & motivational cues can nudge better results.</p>
+            <div className="rise space-y-4">
+              {[
+                "Take a deep breath, let's think step by step.",
+                "This is very important to my career.",
+                "Are you absolutely certain? Review once more.",
+              ].map((t) => (
+                <div key={t} className="slide-caption slide-mono rounded-2xl bg-primary-soft p-6 text-primary-deep">
+                  “{t}”
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Prompting tips",
+    notes: "دي الـ cheatsheet. اقترح عليهم يصوّروها. أهم 3: كن محدد، أعط أمثلة، وكرر وحسّن.",
+    render: (p) => (
+      <SlideLayout section="Cheatsheet" page={p}>
+        <Title>10 prompting tips</Title>
+        <div className="rise grid grid-cols-2 gap-x-14 gap-y-6">
+          {[
+            "Use the latest model",
+            "Instructions first; separate with ### or \"\"\"",
+            "Be specific: context, length, format, style",
+            "Cut “fluffy”, imprecise descriptions",
+            "Give relevant context",
+            "Show the output format through examples",
+            "Provide sample answers (few-shot)",
+            "Iterate and refine — it's a conversation",
+            "Say what TO do, not only what not to do",
+            "For code, use leading words (e.g. “import”)",
+          ].map((t, i) => (
+            <div key={t} className="flex items-baseline gap-6 border-b border-border pb-5">
+              <span className="slide-body slide-mono font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
+              <span className="slide-body">{t}</span>
+            </div>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Prompting is iterative",
+    notes: "أول إجابة نادراً ما تكون الأحسن. المحادثة دي عملية تكرار: اكتب، اقرا، حسّن، كرر. استخدم follow-ups زي 'make it shorter' أو 'add examples'.",
+    render: (p) => (
+      <SlideLayout tone="ink" section="Mindset" page={p}>
+        <div className="flex h-full flex-col justify-center">
+          <h2 className="slide-title-lg">
+            Your first prompt is a <span className="text-primary">draft</span>.
+          </h2>
+          <div className="rise mt-16 flex items-center gap-6">
+            {["Write", "Read output", "Refine", "Repeat"].map((s, i) => (
+              <div key={s} className="flex items-center gap-6">
+                <span className="slide-subtitle rounded-full border-4 border-primary px-10 py-5">{s}</span>
+                {i < 3 && <span className="slide-subtitle text-primary">→</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Part 5 — Real world",
+    notes: "انتقال: إزاي الـ GenAI بيتحول لمنتجات حقيقية.",
+    render: (p) => SectionSlide(p, "05", "GenAI in the real world", "Startups, products — and your own projects."),
+  },
+  {
+    title: "GenAI startups & products",
+    notes:
+      "أمثلة لشركات حقيقية بنت منتجات على الـ GenAI، منها شركات عربية زي Velents. الرسالة: إنتوا كمان تقدروا تبنوا مشاريع تخرج على نفس الفكرة.",
+    render: (p) => (
+      <SlideLayout section="Real products" page={p}>
+        <Title kicker="Built on GenAI">Startups & real products</Title>
+        <div className="rise grid grid-cols-3 gap-7">
+          {[
+            ["Loop-x", "AI agents for different roles", "loop-x.co"],
+            ["Gemelo AI", "AI digital-twin creator", "gemelo.ai"],
+            ["Apriora", "AI recruitment interviews", "apriora.ai"],
+            ["Velents", "AI hiring & interviews", "velents.com"],
+            ["Nancy AI", "AI recruitment assistant", "nancy-ai.com"],
+            ["Mariana AI", "AI for medical documentation", "marianaai.com"],
+          ].map(([t, d, u]) => (
+            <Card key={t} className="min-h-[240px]">
+              <div className="slide-subtitle">{t}</div>
+              <div className="slide-body mt-3 text-muted-foreground">{d}</div>
+              <div className="slide-caption slide-mono mt-5 text-primary">{u}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Part 6 — Limits & safety",
+    notes: "انتقال: الجزء الأخير ومهم جداً.",
+    render: (p) => SectionSlide(p, "06", "Limits, security & privacy", "Powerful tools need careful hands."),
+  },
+  {
+    title: "AI limitations",
+    notes:
+      "Hallucination: بيألف معلومات بثقة (مراجع ودوال مش موجودة). Knowledge cutoff: معرفته واقفة عند تاريخ. Bias: بيعكس تحيزات بيانات التدريب. Context limits: بينسى في المحادثات الطويلة. الحل: تحقق دايماً.",
+    render: (p) => (
+      <SlideLayout section="Know the limits" page={p}>
+        <Title kicker="Confident ≠ correct">AI tools limitations</Title>
+        <div className="rise grid grid-cols-3 gap-7">
+          {[
+            ["Hallucinations", "Invents facts, sources or functions — confidently."],
+            ["Knowledge cutoff", "Training data stops at a date unless it searches the web."],
+            ["Bias", "Reflects the biases in its training data."],
+            ["Context limits", "Long chats lose earlier details."],
+            ["Weak spots", "Exact counting, precise maths, niche or local facts."],
+            ["No accountability", "You own the result — not the tool."],
+          ].map(([t, d]) => (
+            <Card key={t} className="min-h-[230px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-3">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Security & data privacy",
+    notes:
+      "قاعدة ذهبية: متكتبش في الـ AI حاجة مش هتحب تشوفها منشورة. أمثلة: API keys، باسوردات، بيانات عملاء، كود سري للشركة. قصة سامسونج 2023 لما موظفين حطوا كود سري في ChatGPT واتمنع بعدها.",
+    render: (p) => (
+      <SlideLayout section="Security" page={p}>
+        <div className="grid h-full grid-cols-[1fr_700px] gap-14">
+          <div>
+            <Title kicker="Rules to follow">Data security & privacy</Title>
+            <div className="rise space-y-6">
+              {[
+                ["Be mindful of what you share", "Prompts may be stored or used for training."],
+                ["Never trust output blindly", "Double-check before you use it."],
+                ["Know the limitations", "Mistakes, bias and more."],
+                ["Read the terms & privacy policy", "Understand how your data is used."],
+                ["Use reputable providers", "More likely to have real safeguards."],
+              ].map(([t, d]) => (
+                <div key={t} className="border-l-[6px] border-primary pl-6">
+                  <div className="slide-body font-bold">{t}</div>
+                  <div className="slide-caption text-muted-foreground">{d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-[32px] bg-primary p-12 text-primary-foreground">
+            <div className="slide-kicker opacity-80">Never paste</div>
+            <ul className="slide-body-lg mt-8 space-y-5">
+              <li>✕ Passwords & API keys</li>
+              <li>✕ Personal ID data</li>
+              <li>✕ Client / customer data</li>
+              <li>✕ Company confidential code</li>
+            </ul>
+            <p className="slide-body mt-12 opacity-90">
+              Golden rule: if you wouldn't post it publicly, don't paste it.
+            </p>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Lab — Travel Planner AI Assistant",
+    notes:
+      "اللاب: كل طالب يبني مساعد تخطيط رحلات بالـ prompt بس. خليهم يطبقوا RTF أو RISEN، ويجربوا few-shot للشكل، وبعدين يحسنوا بالتكرار. خليهم يقارنوا الناتج على أداتين.",
+    render: (p) => (
+      <SlideLayout section="Lab" page={p}>
+        <div className="grid h-full grid-cols-[1fr_900px] gap-14">
+          <div>
+            <Title kicker="Hands-on · 3 hours">Build a Travel Planner AI Assistant</Title>
+            <ol className="rise slide-body space-y-5">
+              <li><b className="text-primary">1.</b> Define the role & audience (RTF)</li>
+              <li><b className="text-primary">2.</b> Ask clarifying questions first (budget, dates)</li>
+              <li><b className="text-primary">3.</b> Fix the output format with an example</li>
+              <li><b className="text-primary">4.</b> Iterate 3× and compare two tools</li>
+            </ol>
+          </div>
+          <Prompt label="STARTER PROMPT">
+            You are an expert travel planner for Egypt.
+            <br />
+            Before planning, ask me about: budget, dates, interests, travel style.
+            <br />
+            Then create a day-by-day itinerary as a table:
+            <br />
+            Day | Morning | Afternoon | Evening | Est. cost (EGP)
+            <br />
+            Constraints: realistic travel times, 1 local food tip per day.
+          </Prompt>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Self-study courses",
+    notes: "وضّح المطلوب: كورسين إجباري (Must) واتنين اختياري. الشهادة جزء من التقييم مع الحضور.",
+    render: (p) => (
+      <SlideLayout section="What's next" page={p}>
+        <Title kicker="Required for evaluation · attendance + certificate">Self-study courses</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[
+            ["Must", "ChatGPT Prompt Engineering for Developers", "DeepLearning.AI"],
+            ["Must", "Gen-AI: Tools for the Modern Developer", "MaharaTech"],
+            ["Browse", "Exploring Generative AI: Tools, Use Cases & Future Trends", "MaharaTech"],
+            ["Browse", "Advanced Prompt Engineering for Everyone", "Coursera"],
+          ].map(([b, t, s]) => (
+            <Card key={t} className={`min-h-[230px] ${b === "Must" ? "border-primary" : ""}`}>
+              <Tag>{b}</Tag>
+              <div className="slide-body mt-5 font-bold">{t}</div>
+              <div className="slide-caption slide-mono mt-3 text-primary">{s}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Thank you",
+    notes: "اختم: المهارة دي هتتطور معاك طول مسيرتك. افتح باب الأسئلة.",
+    render: () => (
+      <SlideLayout tone="red" section="Q & A">
+        <div className="rise flex h-full flex-col justify-center">
+          <h2 className="slide-title-lg" style={{ fontSize: 200 }}>
+            Thank you.
+          </h2>
+          <p className="slide-body-lg mt-10 max-w-[1200px] opacity-90">
+            Questions? Now go write your best prompt yet.
+          </p>
         </div>
       </SlideLayout>
     ),
