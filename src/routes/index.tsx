@@ -53,7 +53,6 @@ function Deck() {
   const s = search.s ?? 1;
   const print = search.print;
   const navigate = useNavigate({ from: "/" });
-  const [notes, setNotes] = useState(false);
   const idx = s - 1;
   const cur = slides[idx]!;
   const go = useCallback(
@@ -71,7 +70,6 @@ function Deck() {
       else if (["ArrowLeft", "PageUp"].includes(e.key)) go(s - 1);
       else if (e.key === "Home") go(1);
       else if (e.key === "End") go(slides.length);
-      else if (e.key.toLowerCase() === "n") setNotes((v) => !v);
       else if (e.key.toLowerCase() === "f") {
         if (document.fullscreenElement) document.exitFullscreen();
         else document.documentElement.requestFullscreen();
@@ -116,12 +114,6 @@ function Deck() {
           <div key={idx} className="h-full w-full">{cur.render(s)}</div>
         </Scaled>
       </div>
-      {notes && (
-        <div dir="rtl" className="max-h-[30vh] overflow-auto border-t border-ink-foreground/10 bg-ink px-8 py-5 font-arabic text-lg leading-relaxed text-ink-foreground">
-          <div className="mb-1 text-sm text-primary">ملاحظات المحاضر · {cur.title}</div>
-          {cur.notes}
-        </div>
-      )}
       <div className="flex items-center justify-between gap-3 border-t border-ink-foreground/10 px-4 py-3">
         <div className="flex gap-2">
           <button className={btn} onClick={() => go(s - 1)} aria-label="Previous slide">←</button>
@@ -129,7 +121,6 @@ function Deck() {
         </div>
         <div className="font-mono text-sm text-ink-foreground/70">{s} / {slides.length}</div>
         <div className="flex gap-2">
-          <button className={btn} onClick={() => setNotes((v) => !v)}>Notes (N)</button>
           <button className={btn} onClick={() => document.documentElement.requestFullscreen()}>Present (F)</button>
           <a className={btn} href="/?print" target="_blank" rel="noreferrer">Print / PDF</a>
         </div>
