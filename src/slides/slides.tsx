@@ -128,6 +128,47 @@ export const slides: SlideDef[] = [
     </SlideLayout>
   ),
 },
+  {
+    title: "AI vs ML vs DL vs GenAI",
+    notes:
+      "وضّح إنها دوائر جوه بعض: كل GenAI هو Deep Learning، وكل DL هو ML، وكل ML هو AI. اطلب منهم أمثلة من موبايلاتهم: Face ID = DL، ترشيحات Netflix = ML.",
+    render: (p) => (
+      <SlideLayout section="Definitions" page={p}>
+        <div className="grid h-full grid-cols-[760px_1fr] items-center gap-20">
+          <div className="relative h-[760px] w-[760px]">
+            {[
+              [760, "bg-primary-soft", "AI", "text-primary-deep"],
+              [580, "bg-primary/30", "ML", "text-primary-deep"],
+              [400, "bg-primary/60", "DL", "text-primary-foreground"],
+              [220, "bg-primary", "GenAI", "text-primary-foreground"],
+            ].map(([s, bg, l, fg]) => (
+              <div
+                key={l as string}
+                className={`absolute bottom-0 left-1/2 flex -translate-x-1/2 justify-center rounded-full ${bg}`}
+                style={{ width: s as number, height: s as number }}
+              >
+                <span className={`slide-subtitle mt-8 ${l === "GenAI" ? "mt-[85px]" : ""} ${fg}`}>{l}</span>
+              </div>
+            ))}
+          </div>
+          <div className="rise space-y-7">
+            {[
+              ["Artificial Intelligence", "Machines mimicking human intelligence — reasoning, learning, problem solving.", "A customer-service chatbot"],
+              ["Machine Learning", "Learns from data instead of being explicitly programmed.", "Netflix recommendations"],
+              ["Deep Learning", "Multi-layer neural networks for images, speech and text.", "Face unlock on your phone"],
+              ["Generative AI", "Creates new content — text, images, audio, code.", "ChatGPT drafting an email"],
+            ].map(([t, d, e]) => (
+              <div key={t} className="border-l-[6px] border-primary pl-8">
+                <div className="slide-body font-bold">{t}</div>
+                <div className="slide-caption mt-1 text-muted-foreground">{d}</div>
+                <div className="slide-caption mt-1 text-primary">e.g. {e}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
   mythVsRealitySlide,
 
   {
@@ -180,47 +221,6 @@ export const slides: SlideDef[] = [
                 <div className="slide-subtitle slide-mono text-primary">{y}</div>
                 <div className="slide-body mt-3 font-bold">{t}</div>
                 <div className="slide-caption mt-2 text-muted-foreground">{d}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "AI vs ML vs DL vs GenAI",
-    notes:
-      "وضّح إنها دوائر جوه بعض: كل GenAI هو Deep Learning، وكل DL هو ML، وكل ML هو AI. اطلب منهم أمثلة من موبايلاتهم: Face ID = DL، ترشيحات Netflix = ML.",
-    render: (p) => (
-      <SlideLayout section="Definitions" page={p}>
-        <div className="grid h-full grid-cols-[760px_1fr] items-center gap-20">
-          <div className="relative h-[760px] w-[760px]">
-            {[
-              [760, "bg-primary-soft", "AI", "text-primary-deep"],
-              [580, "bg-primary/30", "ML", "text-primary-deep"],
-              [400, "bg-primary/60", "DL", "text-primary-foreground"],
-              [220, "bg-primary", "GenAI", "text-primary-foreground"],
-            ].map(([s, bg, l, fg]) => (
-              <div
-                key={l as string}
-                className={`absolute bottom-0 left-1/2 flex -translate-x-1/2 justify-center rounded-full ${bg}`}
-                style={{ width: s as number, height: s as number }}
-              >
-                <span className={`slide-subtitle mt-8 ${l === "GenAI" ? "mt-[85px]" : ""} ${fg}`}>{l}</span>
-              </div>
-            ))}
-          </div>
-          <div className="rise space-y-7">
-            {[
-              ["Artificial Intelligence", "Machines mimicking human intelligence — reasoning, learning, problem solving.", "A customer-service chatbot"],
-              ["Machine Learning", "Learns from data instead of being explicitly programmed.", "Netflix recommendations"],
-              ["Deep Learning", "Multi-layer neural networks for images, speech and text.", "Face unlock on your phone"],
-              ["Generative AI", "Creates new content — text, images, audio, code.", "ChatGPT drafting an email"],
-            ].map(([t, d, e]) => (
-              <div key={t} className="border-l-[6px] border-primary pl-8">
-                <div className="slide-body font-bold">{t}</div>
-                <div className="slide-caption mt-1 text-muted-foreground">{d}</div>
-                <div className="slide-caption mt-1 text-primary">e.g. {e}</div>
               </div>
             ))}
           </div>
