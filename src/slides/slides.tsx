@@ -210,6 +210,40 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "The story of AI",
+    notes: "من PDF صفحة 9: احكي المراحل كقصة من القواعد المكتوبة يدوياً لحد الذكاء اللي بيبدع.",
+    render: (p) => (
+      <SlideLayout section={"Timeline"} page={p}>
+        <Title kicker={"From logic to creativity"}>{"The story of AI"}</Title>
+        <div className="rise space-y-6">
+          {[["1950s — The idea begins", "Alan Turing asked: “Can machines think?” This question started the journey of AI."], ["1960s–1980s — Symbolic AI", "Hand-coded rules and logic. Good at specific problems, weak with uncertainty and complex data."], ["1990s–2000s — Machine Learning", "Machines started learning from data: better accuracy and more flexibility."], ["2010s — Deep Learning revolution", "Deeper networks and GPUs: understanding images, speech and language at scale."], ["2020s — Generative AI", "AI doesn't just understand — it creates."]].map(([t, d]) => (
+            <div key={t} className="border-l-[6px] border-primary pl-6">
+              <div className="slide-body font-bold">{t}</div>
+              <div className="slide-caption text-muted-foreground">{d}</div>
+            </div>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "More AI milestones",
+    notes: "معالم إضافية من التايم لاين في الـ PDF. عدّي عليها بسرعة.",
+    render: (p) => (
+      <SlideLayout section={"Timeline"} page={p}>
+        <Title kicker={"Timeline · continued"}>{"More milestones"}</Title>
+        <div className="rise grid grid-cols-4 gap-8">
+          {[["1968", "“2001: A Space Odyssey” is released."], ["2010", "The Dow Jones “flash crash”."], ["2011", "Apple introduces Siri on the iPhone 4s."], ["2014", "Amazon's Echo is released."], ["2016", "Partnership on AI is formed. Microsoft's Tay is released and quickly withdrawn."], ["2017", "DeepMind's NHS app test is found to have broken UK privacy law."], ["2018", "Cambridge Analytica scandal. Erica, a robot, becomes a news anchor in Japan."], ["2019", "Q, a genderless voice, is created."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[300px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-caption mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Why do we need to know about Gen AI?",
     notes:
       "ابدأ بسؤال الطلاب عن سبب أهمية فهم Gen AI الآن. اربط الإجابات بتغيّر العمل والتعلّم، وتوفير الوقت، وبناء مهارات قابلة للتطور، والتحقق من النتائج والاستخدام المسؤول.",
@@ -298,6 +332,41 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "Gen AI at work — statistics",
+    notes: "الأرقام من تقرير Microsoft و LinkedIn لسنة 2024 ومن الشكل اللي في الـ PDF. وضّح إن كل رقم مرتبط بوقته وبنوع المهمة. وكمان عنوان CNBC (فبراير 2025): حوالي 41% من أصحاب العمل بيخططوا يستخدموا AI بدل بعض الوظائف.",
+    render: (p) => (
+      <SlideLayout section={"AI at work"} page={p}>
+        <Title kicker={"Will AI replace jobs?"}>{"Gen AI tools in work statistics"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["75%", "of people are already using AI at work (Microsoft & LinkedIn, 2024)."], ["46%", "of them started using it less than 6 months before the survey."], ["66%", "of leaders would not hire someone without AI skills."], ["−55%", "Coding task time: 160 min (human) vs 72 min (human + AI), 2022."], ["$150 → $0.08", "Design task: 5 hours (human) vs under 1 minute (Generative AI)."], ["+66%", "Employee productivity improvement reported by Nielsen Norman Group."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[270px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "GenAI market share 2023",
+    notes: "المصدر: IoT Analytics 2023. الأرقام مقرّبة وبتعبّر عن 2023 بس.",
+    render: (p) => (
+      <SlideLayout section={"The market"} page={p}>
+        <Title kicker={"Leading vendors"}>{"Market share, 2023"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["Data center GPUs", "NVIDIA 92% · AMD 3% · Others 5%"], ["Models & platforms", "OpenAI 39% · Microsoft 30% · AWS 8% · Google 7% · Others 16%"], ["Services", "Accenture 6% · other named vendors 1–2% each · Others 86%"]].map(([t, d]) => (
+            <Card key={t} className="min-h-[420px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body-lg mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+        <p className="slide-caption mt-8 text-muted-foreground">Source: IoT Analytics Research, Generative AI Market Report 2023–2030. Rounded figures.</p>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "What is Generative AI?",
     notes:
       "التعريف: نوع من الـ AI بيتعلم الأنماط من بيانات ضخمة وبعدين يولّد محتوى جديد شبهها. الفرق الجوهري: الـ AI التقليدي بيصنّف أو يتوقع (هل الإيميل spam؟)، الـ GenAI بيخلق (اكتبلي إيميل).",
@@ -320,6 +389,23 @@ export const slides: SlideDef[] = [
             <div className="slide-subtitle mt-6">Creates</div>
             <div className="slide-body mt-4 text-muted-foreground">“Write a polite reply to this email” → a new email</div>
           </Card>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Gen AI tools by content type",
+    notes: "اسألهم عن أداة جربوها في كل نوع.",
+    render: (p) => (
+      <SlideLayout section={"Introducing GenAI"} page={p}>
+        <Title kicker={"Text · Visual · Audio · Code"}>{"What can it generate?"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["Text", "ChatGPT: essays, summaries, poetry. Jasper: marketing copy."], ["Images", "DALL·E: artwork from prompts. Midjourney: stylized illustrations."], ["Video & animation", "Runway: text to short clips. Pika Labs: animated scenes."], ["Code", "GitHub Copilot: code suggestions. Replit Ghostwriter: building and debugging small apps."], ["Speech & voice", "ElevenLabs: voice generation. Descript Overdub: editing audio with AI voice."], ["Music", "AIVA: classical-style music. Suno: songs from a theme or lyrics."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[270px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-4">{d}</div>
+            </Card>
+          ))}
         </div>
       </SlideLayout>
     ),
@@ -437,6 +523,23 @@ export const slides: SlideDef[] = [
             ["Token", "The unit models read & bill by. ≈ ¾ of an English word. 1,000 tokens ≈ 750 words."],
           ].map(([t, d]) => (
             <Card key={t} className="min-h-[250px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "AI terms by example",
+    notes: "طبّق كل مصطلح على المثال. عدد التوكنز تقريبي وبيختلف حسب النموذج.",
+    render: (p) => (
+      <SlideLayout section={"Core terms"} page={p}>
+        <Title kicker={"See them in action"}>{"AI terms by example"}</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[["LLM", "Trained on massive text for language tasks: chatting, summarizing, translating. e.g. GPT-4, Llama, Claude."], ["Prompt", "“Write a bedtime story about a robot and a cat.”"], ["Completion", "“Once upon a time, a robot named Zeno found a lost cat in a scrapyard…”"], ["Tokens", "“ChatGPT is smart” ≈ 4 tokens. Most English words ≈ 1–2 tokens."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[260px]">
               <div className="slide-subtitle text-primary">{t}</div>
               <div className="slide-body mt-4">{d}</div>
             </Card>
@@ -701,6 +804,34 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "Why prompt engineering matters",
+    notes: "وضّح ليه المهارة مهمة وإيه تحدياتها.",
+    render: (p) => (
+      <SlideLayout section={"Prompt engineering"} page={p}>
+        <Title kicker={"The human touch"}>{"Why it matters"}</Title>
+        <div className="grid grid-cols-2 gap-10">
+          <Card className="min-h-[460px]">
+            <Tag>Why it matters</Tag>
+            <ul className="slide-body mt-8 list-disc space-y-6 pl-7">
+              <li>The quality of the prompt directly influences the response.</li>
+              <li>Good prompts lead to more accurate, relevant and useful outputs.</li>
+              <li>A crucial skill for working effectively with language models.</li>
+            </ul>
+          </Card>
+          <Card className="min-h-[460px]">
+            <Tag>Challenges</Tag>
+            <ul className="slide-body mt-8 list-disc space-y-6 pl-7">
+              <li>Balancing specificity and openness in prompts.</li>
+              <li>Avoiding biases.</li>
+              <li>Ensuring ethical AI interactions.</li>
+            </ul>
+          </Card>
+        </div>
+        <p className="slide-body-lg mt-10 border-l-8 border-primary pl-6">It's the human touch that powers Generative AI success.</p>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Elements of a prompt",
     notes:
       "فكّك الـ prompt قدامهم بالألوان: Instruction = المطلوب، Context = الخلفية، Input = البيانات، Output indicator = شكل الناتج. مش لازم كلهم في كل prompt، بس كل ما تزوّد كل ما الناتج يتحسن.",
@@ -732,6 +863,21 @@ export const slides: SlideDef[] = [
             ))}
           </div>
         </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Sample prompt",
+    notes: "اطلب منهم يحددوا كل عنصر قبل ما تشرحه.",
+    render: (p) => (
+      <SlideLayout section={"Anatomy"} page={p}>
+        <Title kicker={"All four elements together"}>{"A complete sample prompt"}</Title>
+        <Prompt>
+          {"Instruction: Summarize the article."}<br />
+          {"Context: The article is from a scientific journal and discusses the latest advancements in renewable energy technology."}<br />
+          {"Input data: [Insert link to or text of the article here]"}<br />
+          {"Output indicator: Provide a concise summary in bullet points, focusing on key findings and technological innovations."}
+        </Prompt>
       </SlideLayout>
     ),
   },
@@ -794,6 +940,67 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "When to use zero-shot",
+    notes: "كمان مثال: Assess the impact of social media on teenage mental health.",
+    render: (p) => (
+      <SlideLayout section={"Techniques · Zero-shot"} page={p}>
+        <Title kicker={"No examples needed"}>{"When to use zero-shot"}</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[["Simple tasks", "Summarizing, translating, short descriptions. “Translate this sentence to Spanish.”"], ["No examples ready", "Quick tasks without time to design examples. “Write a tweet about climate change.”"], ["Testing understanding", "Explore new or broad tasks. “Suggest a birthday gift for a 10-year-old who loves science.”"], ["First drafts", "Brainstorming and rough content. “Create a story plot for a sci-fi movie.”"]].map(([t, d]) => (
+            <Card key={t} className="min-h-[250px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+        <p className="slide-body mt-7 text-muted-foreground">More: “Assess the impact of social media on teenage mental health.”</p>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "When to use few-shot",
+    notes: "الأمثلة بتعلّم النموذج الشكل المطلوب قبل المهمة الجديدة.",
+    render: (p) => (
+      <SlideLayout section={"Techniques · Few-shot"} page={p}>
+        <Title kicker={"Learn from examples"}>{"When to use few-shot"}</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[["How it works", "Give the model a limited number of examples to learn from before it responds to a new task."], ["Why it helps", "The model better understands the context and the format of the desired output."], ["When context matters", "Useful when a bit of context greatly improves performance."], ["Specialised tasks", "Sentiment analysis, categorization, or when a specific output format is required."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[260px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Few-shot — customer support",
+    notes: "اعرض الـ prompt الأول واسألهم يتوقعوا الرد.",
+    render: (p) => (
+      <SlideLayout section={"Techniques · Few-shot"} page={p}>
+        <Title kicker={"Example"}>{"Polite customer replies"}</Title>
+        <div className="rise grid grid-cols-2 gap-10">
+          <div>
+            <div className="slide-body mb-5 font-bold text-primary">{"Prompt"}</div>
+            <Prompt>
+              {"Convert the following phrases into polite customer replies:"}<br />
+              {"Customer: “Your service was bad.” → Reply: “We're really sorry to hear that. We'll do our best to improve!”"}<br />
+              {"Customer: “I got the wrong item.” → Reply: “Apologies for the mix-up! We'll fix this right away.”"}<br />
+              {"Now try this one: Customer: “My delivery is late.”"}
+            </Prompt>
+          </div>
+          <div>
+            <div className="slide-body mb-5 font-bold text-primary">{"Output"}</div>
+            <Prompt>
+              {"“We're very sorry for the delay. We're checking on it now and will update you shortly!”"}
+            </Prompt>
+          </div>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Few-shot — real example",
     notes: "مثال من الـ PDF: توليد أسئلة إنترفيو بأسلوب الأمثلة. وضّح إن الأمثلة حددت النوع (Technical/Behavioral) والشكل.",
     render: (p) => (
@@ -810,6 +1017,23 @@ export const slides: SlideDef[] = [
           <br />
           Now create questions related to [design patterns] and [database optimization] for the role.
         </Prompt>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Few-shot — sample output",
+    notes: "عينة من الناتج المتوقع للـ prompt اللي فات.",
+    render: (p) => (
+      <SlideLayout section={"Techniques · Few-shot"} page={p}>
+        <Title kicker={"Sample output"}>{"The questions you get back"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["Design patterns", "Which pattern would you use for logging in a backend app, and why? Singleton vs Factory: what's the difference? When would you choose the Repository pattern?"], ["Database optimization", "How do you find and fix a slow SQL query in production? When do too many indexes become a problem? How do you handle large datasets (pagination, batching)?"], ["Behavioral", "Describe refactoring backend code to use a design pattern. Tell us about a database performance issue affecting users. Have you disagreed with a teammate about a pattern?"]].map(([t, d]) => (
+            <Card key={t} className="min-h-[560px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
       </SlideLayout>
     ),
   },
@@ -837,6 +1061,22 @@ export const slides: SlideDef[] = [
             <br />→ Finally, detail sales channels and promotions.
           </Prompt>
         </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Chain of Thought — template",
+    notes: "خلي كل طالب يملى القالب بمشكلة من التراك بتاعه.",
+    render: (p) => (
+      <SlideLayout section={"Techniques · CoT"} page={p}>
+        <Title kicker={"Reusable prompt"}>{"Chain of Thought template"}</Title>
+        <Prompt label="TEMPLATE">
+          {"Explain how you would solve [describe the problem or question]."}<br />
+          {"Start by considering [initial step or factor],"}<br />
+          {"then think about [next step or factor],"}<br />
+          {"and continue through each step until you reach a conclusion."}
+        </Prompt>
+        <p className="slide-body-lg mt-10">Useful when a solution needs <span className="hl font-bold">multiple steps or layers of reasoning</span>: maths, logic puzzles, detailed planning.</p>
       </SlideLayout>
     ),
   },
@@ -874,6 +1114,28 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "RTF — ideas and example",
+    notes: "اطلب منهم يختاروا واحد من كل عمود ويكوّنوا prompt.",
+    render: (p) => (
+      <SlideLayout section={"Frameworks · RTF"} page={p}>
+        <Title kicker={"Mix and match"}>{"Build your own RTF prompt"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["Act as a [Role]", ["Teacher", "Scientist", "Software developer", "Project manager", "Journalist", "Financial analyst"]], ["Create a [Task]", ["Lesson plan", "Research paper", "Marketing strategy", "Piece of code", "Project timeline", "News article"]], ["Show as [Format]", ["Detailed outline", "Presentation slides", "Code snippet", "Gantt chart", "Step-by-step guide", "Financial report"]]].map(([t, items]) => (
+            <Card key={t as string}>
+              <div className="slide-body font-bold text-primary">{t as string}</div>
+              <ul className="slide-caption mt-5 space-y-3">
+                {(items as string[]).map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </div>
+        <p className="slide-body mt-8 border-l-8 border-primary pl-6">Act as a history professor. Create a lecture on the causes of World War I. Show as a detailed outline.</p>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "RISEN framework",
     notes:
       "RISEN للمهام المعقدة: Role، Instructions، Steps، End goal، Narrowing (القيود). مثالي لخطط البيزنس، الأبحاث، المقالات الطويلة.",
@@ -896,9 +1158,27 @@ export const slides: SlideDef[] = [
         </div>
         <Prompt>
           Act as a [Marketing Strategist]. Develop a [comprehensive marketing strategy] for a new eco-friendly household
-          product. Begin by [identifying the target audience], then [create a messaging strategy], next [choose the best
-          channels], finally [outline a launch plan with a timeline]. Ensure it [focuses on eco-conscious consumers].
+          product. Begin by [identifying the target audience and their preferences], then [create a messaging strategy that
+          aligns with their values]. Next, [choose the most effective channels], finally [outline a launch plan with a
+          timeline and key activities]. Ensure it [focuses on eco-conscious consumers and emphasizes sustainability].
         </Prompt>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "RISEN — template",
+    notes: "مناسب للمهام متعددة المراحل زي المقالات والأبحاث وخطط البيزنس.",
+    render: (p) => (
+      <SlideLayout section={"Frameworks · RISEN"} page={p}>
+        <Title kicker={"Reusable prompt"}>{"RISEN template"}</Title>
+        <Prompt label="TEMPLATE">
+          {"Role: [insert the role you want AI to take]"}<br />
+          {"Main task: [insert the task you want AI to complete]"}<br />
+          {"Steps to complete task: [insert a numbered list of steps]"}<br />
+          {"Goal: [insert the goal of the output]"}<br />
+          {"Constraints: [enter constraints]"}
+        </Prompt>
+        <p className="slide-body mt-10 text-muted-foreground">Breaks complex or constrained tasks into actionable parts: blog posts, research projects, business plans.</p>
       </SlideLayout>
     ),
   },
@@ -937,6 +1217,94 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "How RaR works",
+    notes: "ممكن تدمج RaR مع Chain of Thought لنتيجة أحسن.",
+    render: (p) => (
+      <SlideLayout section={"Advanced techniques · RaR"} page={p}>
+        <Title kicker={"Two steps"}>{"Rephrase and Respond"}</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[["1 · Rephrase", "The LLM analyses the prompt and writes a paraphrased version: clarifying ambiguities, breaking down complex tasks, expanding implicit assumptions."], ["2 · Respond", "Using both the original and the rephrased prompt, the LLM generates a response."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[420px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body-lg mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+        <p className="slide-body mt-8 border-l-8 border-primary pl-6">Bridges the gap between how humans and LLMs understand information. Complements Chain of Thought.</p>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "RaR — customer service",
+    notes: "النموذج بيوضّح الطلب الأول قبل ما يحل المشكلة.",
+    render: (p) => (
+      <SlideLayout section={"Advanced techniques · RaR"} page={p}>
+        <Title kicker={"Example"}>{"Clarify first, then answer"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["User", "“I'm having trouble with my order.”"], ["AI · Rephrase", "“Could you clarify what part of your order is causing trouble? Is it the payment, shipping, or product issue?”"], ["AI · Respond", "“Once I know the issue, I can assist you further.”"]].map(([t, d]) => (
+            <Card key={t} className="min-h-[420px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body-lg mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "How emotion prompting works",
+    notes: "مستوحى من دراسات نفسية. النتيجة مش مضمونة وبتختلف من نموذج للتاني.",
+    render: (p) => (
+      <SlideLayout section={"Advanced techniques · Emotion"} page={p}>
+        <Title kicker={"Overview"}>{"Emotion prompting"}</Title>
+        <div className="rise grid grid-cols-3 gap-8">
+          {[["The technique", "Add emotional cues to the prompt, e.g. “This is very important to my career.”"], ["The idea", "Based on psychology studies on emotional stimuli: expectancy, confidence and social influence."], ["How to apply", "Append the cue to your prompt, then send it to the model."]].map(([t, d]) => (
+            <Card key={t} className="min-h-[420px]">
+              <div className="slide-subtitle text-primary">{t}</div>
+              <div className="slide-body-lg mt-4">{d}</div>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Emotion prompting — scenarios",
+    notes: "قارنوا بين الردين: إيه اللي اتغير في النبرة؟",
+    render: (p) => (
+      <SlideLayout section={"Advanced techniques · Emotion"} page={p}>
+        <Title kicker={"Without vs with"}>{"Same message, different tone"}</Title>
+        <div className="rise grid grid-cols-2 gap-10">
+          {[["Customer complaint — “The product I received is broken.”", "I apologize for the inconvenience. Please provide your order number for a replacement.", "I'm really sorry to hear that! I can imagine how frustrating that must be. Let me help you get a replacement as quickly as possible. Could you share your order number?"], ["Stress — “I have so many tasks to do, and I feel overwhelmed.”", "Please make a list and start with the most important tasks.", "I completely understand how overwhelming it can feel! Take a deep breath — let's break it down into smaller steps. I'm here to help you prioritize!"]].map(([t, a, b]) => (
+            <Card key={t} className="min-h-[560px]">
+              <div className="slide-body font-bold">{t}</div>
+              <div className="slide-caption mt-8 text-muted-foreground">Without emotion prompting</div>
+              <p className="slide-body mt-2">“{a}”</p>
+              <div className="slide-caption mt-8 font-bold text-primary">With emotion prompting</div>
+              <p className="slide-body mt-2">“{b}”</p>
+            </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Emotional & motivational language",
+    notes: "أمثلة من الـ PDF. جربوها وقارنوا بنفسكم.",
+    render: (p) => (
+      <SlideLayout section={"Advanced techniques · Emotion"} page={p}>
+        <Title kicker={"Phrases to try"}>{"Motivational cues"}</Title>
+        <div className="rise space-y-6">
+          {["Take a deep breath, let's think step by step.", "This is very important for my career.", "I'll generously reward you with a $20 tip.", "Are you absolutely certain? Is this your definitive answer? It could be beneficial to review once more.", "Embrace your work with pride and exert your utmost effort. Have faith in your capabilities and aim for excellence."].map((t) => (
+            <div key={t} className="slide-body slide-mono rounded-2xl bg-primary-soft p-6 text-primary-deep">
+              “{t}”
+            </div>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Prompting tips",
     notes: "دي الـ cheatsheet. اقترح عليهم يصوّروها. أهم 3: كن محدد، أعط أمثلة، وكرر وحسّن.",
     render: (p) => (
@@ -958,6 +1326,23 @@ export const slides: SlideDef[] = [
             <div key={t} className="flex items-baseline gap-6 border-b border-border pb-5">
               <span className="slide-body slide-mono font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
               <span className="slide-body">{t}</span>
+            </div>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Prompting resources",
+    notes: "شجعهم يرجعوا للمصادر دي بعد المحاضرة.",
+    render: (p) => (
+      <SlideLayout section={"Cheatsheet"} page={p}>
+        <Title kicker={"Keep learning"}>{"Resources & examples"}</Title>
+        <div className="rise space-y-7">
+          {[["Prompting Guide", "https://www.promptingguide.ai/"], ["What is a prompt?", "https://llmnanban.akmmusai.pro/Introductory/What-is-a-prompt/"], ["OpenAI best practices", "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api"]].map(([t, u]) => (
+            <div key={u} className="border-l-[6px] border-primary pl-6">
+              <div className="slide-body font-bold">{t}</div>
+              <a href={u} target="_blank" rel="noreferrer" className="slide-caption slide-mono break-all text-primary">{u}</a>
             </div>
           ))}
         </div>
@@ -1012,6 +1397,39 @@ export const slides: SlideDef[] = [
               <div className="slide-caption slide-mono mt-5 text-primary">{u}</div>
             </Card>
           ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "GenAI freelancing jobs",
+    notes: "أمثلة لعناوين شغل من الـ PDF. اسألهم: محتاجين تتعلموا إيه عشان تقدموا عليها؟",
+    render: (p) => (
+      <SlideLayout section={"Real opportunities"} page={p}>
+        <Title kicker={"Sample job posts"}>{"GenAI freelancing jobs"}</Title>
+        <div className="rise grid grid-cols-[1fr_520px] gap-10">
+          <Card>
+            <Tag>Upwork</Tag>
+            <ul className="slide-caption mt-8 list-disc space-y-3 pl-7">
+              <li>AI image generation and deepfake model creation</li>
+              <li>AI developer (RAG + LLM) + full stack</li>
+              <li>Next.js developer for SaaS integration with AI features</li>
+              <li>Developers for 5 AI agents</li>
+              <li>AI engineer for a medical RAG-based chatbot</li>
+              <li>GenAI engineer for modules of an astrology app</li>
+              <li>Create an AI agent using OpenAI, Google AI API or CrewAI</li>
+              <li>Full-stack developer with AI experience (Replit preferred)</li>
+              <li>AI agents for data analysis and digital advertising</li>
+              <li>Web app development with AI for Meta Ads management</li>
+            </ul>
+          </Card>
+          <Card>
+            <Tag>Khamsat & Mostaql</Tag>
+            <ul className="slide-body mt-8 space-y-6">
+              <li>Khamsat — Gen AI services</li>
+              <li>Mostaql — Gen AI projects</li>
+            </ul>
+          </Card>
         </div>
       </SlideLayout>
     ),
@@ -1118,6 +1536,50 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "Lab brief",
+    notes: "شغل جماعي: كل فريق يختار حالة استخدام ويسلّم المطلوب.",
+    render: (p) => (
+      <SlideLayout section={"Lab"} page={p}>
+        <Title kicker={"Objective: a prompt-based vacation planner"}>{"Travel planner: your task"}</Title>
+        <div className="grid grid-cols-3 gap-8">
+          <Card className="min-h-[600px]">
+            <Tag>Your team will</Tag>
+            <ul className="slide-caption mt-8 list-disc space-y-4 pl-7">
+              <li>Define a user need (cultural trip, beach getaway, food vacation…)</li>
+              <li>Write and test a zero-shot, a few-shot and a refined role + format prompt</li>
+              <li>Test and evaluate them in a GenAI tool</li>
+              <li>Reflect on how prompt design affects quality</li>
+              <li>Summarize results in a short presentation or poster</li>
+            </ul>
+          </Card>
+          <Card className="min-h-[600px]">
+            <Tag>Deliverables</Tag>
+            <ul className="slide-caption mt-8 list-disc space-y-4 pl-7">
+              <li>3 tested prompts (zero-shot, few-shot, refined)</li>
+              <li>Output samples for each prompt</li>
+              <li>A short reflection on what worked best and why</li>
+              <li>A visual summary: slide, board paper or digital</li>
+            </ul>
+          </Card>
+          <Card className="min-h-[600px]">
+            <Tag>Use case ideas</Tag>
+            <ul className="slide-caption mt-8 list-disc space-y-4 pl-7">
+              <li>Weekend in a historical city</li>
+              <li>Adventure trip for teens</li>
+              <li>Eco-friendly vacation</li>
+              <li>Honeymoon suggestions</li>
+              <li>Tech conference planner</li>
+              <li>Student budget travel</li>
+              <li>Photography tour</li>
+              <li>Family beach holiday</li>
+              <li>Workation</li>
+            </ul>
+          </Card>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Self-study courses",
     notes: "وضّح المطلوب: كورسين إجباري (Must) واتنين اختياري. الشهادة جزء من التقييم مع الحضور.",
     render: (p) => (
@@ -1135,6 +1597,23 @@ export const slides: SlideDef[] = [
               <div className="slide-body mt-5 font-bold">{t}</div>
               <div className="slide-caption slide-mono mt-3 text-primary">{s}</div>
             </Card>
+          ))}
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Course links",
+    notes: "الكورسين الإجباريين: DeepLearning.AI و Gen-AI Tools for the Modern Developer.",
+    render: (p) => (
+      <SlideLayout section={"What's next"} page={p}>
+        <Title kicker={"Start here"}>{"Course links"}</Title>
+        <div className="rise space-y-7">
+          {[["ChatGPT Prompt Engineering for Developers (must)", "https://learn.deeplearning.ai/courses/chatgpt-prompt-eng/lesson/dfbds/introduction"], ["Gen-AI: Tools for the Modern Developer (must)", "https://maharatech.gov.eg/course/view.php?id=2299"], ["Exploring Generative AI: Tools, Use Cases & Future Trends (browse)", "https://maharatech.gov.eg/course/view.php?id=2294"], ["Advanced Prompt Engineering for Everyone (browse)", "https://www.coursera.org/learn/advanced-prompt-engineering-for-everyone"]].map(([t, u]) => (
+            <div key={u} className="border-l-[6px] border-primary pl-6">
+              <div className="slide-body font-bold">{t}</div>
+              <a href={u} target="_blank" rel="noreferrer" className="slide-caption slide-mono break-all text-primary">{u}</a>
+            </div>
           ))}
         </div>
       </SlideLayout>
