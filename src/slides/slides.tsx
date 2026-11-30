@@ -4,6 +4,100 @@ import { mythVsRealitySlide } from "./myth-vs-reality";
 
 export type SlideDef = { title: string; notes: string; render: (page: number) => ReactNode };
 
+const LINKS: Record<string, string> = {
+  "ChatGPT": "https://chatgpt.com",
+  "ChatGPT Images": "https://chatgpt.com/images",
+  "GPT Image": "https://chatgpt.com/images",
+  "Gemini": "https://gemini.google.com",
+  "Claude": "https://claude.ai",
+  "Copilot": "https://copilot.microsoft.com",
+  "DeepSeek": "https://chat.deepseek.com",
+  "Qwen": "https://chat.qwen.ai",
+  "Meta AI": "https://www.meta.ai",
+  "Grok": "https://grok.com",
+  "Midjourney": "https://www.midjourney.com",
+  "Imagen": "https://deepmind.google/models/imagen/",
+  "Firefly": "https://firefly.adobe.com",
+  "Pika": "https://pika.art",
+  "Veo": "https://deepmind.google/models/veo/",
+  "Runway": "https://runwayml.com",
+  "Kling": "https://klingai.com",
+  "GitHub Copilot": "https://github.com/features/copilot",
+  "Cursor": "https://cursor.com",
+  "Claude Code": "https://claude.com/product/claude-code",
+  "Lovable": "https://lovable.dev",
+  "Replit Agent": "https://replit.com",
+  "Perplexity": "https://www.perplexity.ai",
+  "NotebookLM": "https://notebooklm.google.com",
+  "Deep Research": "https://openai.com/index/introducing-deep-research/",
+  "Elicit": "https://elicit.com",
+  "Jasper": "https://www.jasper.ai",
+  "ElevenLabs": "https://elevenlabs.io",
+  "Descript": "https://www.descript.com",
+  "AIVA": "https://www.aiva.ai",
+  "Suno": "https://suno.com",
+  "OpenAI o-series": "https://openai.com",
+  "DeepSeek-R1": "https://github.com/deepseek-ai/DeepSeek-R1",
+  "Gemini Thinking": "https://gemini.google.com",
+  "Claude extended thinking": "https://claude.ai",
+  "Gemini · Guided Learning": "https://gemini.google.com",
+  "Claude · Learning mode": "https://claude.ai",
+  "Loop-x": "https://loop-x.co",
+  "Gemelo AI": "https://gemelo.ai",
+  "Alex (Apriora)": "https://www.alex.com",
+  "Velents": "https://velents.ai/en/",
+  "Nancy AI": "https://www.nancy-ai.com",
+  "Mariana AI": "https://marianaai.com",
+  "Upwork": "https://www.upwork.com",
+  "Khamsat": "https://khamsat.com/services/الذكاء-الاصطناعي",
+  "Mostaql": "https://mostaql.com/projects",
+  "MaharaTech": "https://maharatech.gov.eg",
+  "DeepLearning.AI": "https://www.deeplearning.ai",
+  "Coursera": "https://www.coursera.org",
+  "ChatGPT Prompt Engineering for Developers": "https://learn.deeplearning.ai/courses/chatgpt-prompt-eng/lesson/dfbds/introduction",
+  "Gen-AI: Tools for the Modern Developer": "https://maharatech.gov.eg/course/view.php?id=2299",
+  "Exploring Generative AI: Tools, Use Cases & Future Trends": "https://maharatech.gov.eg/course/view.php?id=2294",
+  "Advanced Prompt Engineering for Everyone": "https://www.coursera.org/learn/advanced-prompt-engineering-for-everyone",
+};
+
+const LINK_PATTERN = new RegExp(
+  `(${Object.keys(LINKS)
+    .sort((a, b) => b.length - a.length)
+    .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|")})`,
+);
+
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      className="pointer-events-auto relative z-10 cursor-pointer underline decoration-2 underline-offset-4 hover:opacity-70"
+    >
+      {children}
+    </a>
+  );
+}
+
+// Turns every known tool or site name inside a text into a clickable link.
+function Linked({ children }: { children: string }) {
+  return (
+    <>
+      {children.split(LINK_PATTERN).map((part, i) =>
+        LINKS[part] ? (
+          <Ext key={i} href={LINKS[part]}>
+            {part}
+          </Ext>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 function SectionSlide(page: number, num: string, title: string, sub: string) {
   return (
     <SlideLayout tone="red" section={`Part ${num}`} page={page}>
@@ -80,7 +174,9 @@ export const slides: SlideDef[] = [
             <p className="slide-body mt-4 text-muted-foreground">
               A comprehensive walkthrough of the generative landscape, practical use cases, and workforce shifts.
             </p>
-            <div className="slide-mono slide-caption text-primary mt-6">maharatech.gov.eg/course/view.php?id=2294</div>
+            <div className="slide-mono slide-caption text-primary mt-6">
+              <Ext href="https://maharatech.gov.eg/course/view.php?id=2294">maharatech.gov.eg/course/view.php?id=2294</Ext>
+            </div>
           </Card>
           <Card>
             <span className="slide-caption text-primary font-bold">COURSE #2299</span>
@@ -88,7 +184,9 @@ export const slides: SlideDef[] = [
             <p className="slide-body mt-4 text-muted-foreground">
               Actionable techniques for developers leveraging modern LLMs for coding, refactoring, and debugging.
             </p>
-            <div className="slide-mono slide-caption text-primary mt-6">maharatech.gov.eg/course/view.php?id=2299</div>
+            <div className="slide-mono slide-caption text-primary mt-6">
+              <Ext href="https://maharatech.gov.eg/course/view.php?id=2299">maharatech.gov.eg/course/view.php?id=2299</Ext>
+            </div>
           </Card>
         </div>
       </SlideLayout>
@@ -333,15 +431,18 @@ export const slides: SlideDef[] = [
   },
   {
     title: "Gen AI at work — statistics",
-    notes: "الأرقام من تقرير Microsoft و LinkedIn لسنة 2024 ومن الشكل اللي في الـ PDF. وضّح إن كل رقم مرتبط بوقته وبنوع المهمة. وكمان عنوان CNBC (فبراير 2025): حوالي 41% من أصحاب العمل بيخططوا يستخدموا AI بدل بعض الوظائف.",
+    notes: "وضّح إن كل رقم له عينة وتاريخ: رقم Gallup للموظفين في أمريكا بس، ورقم Microsoft لمستخدمي AI. وكمان 39% من المشاركين في استبيان McKinsey 2026 متوقعين انخفاض العمالة بسبب AI خلال السنة الجاية.",
     render: (p) => (
-      <SlideLayout section={"AI at work"} page={p}>
-        <Title kicker={"Will AI replace jobs?"}>{"Gen AI tools in work statistics"}</Title>
+      <SlideLayout section="AI at work" page={p}>
+        <Title kicker="Will AI replace jobs?">Gen AI at work: latest statistics</Title>
         <div className="rise grid grid-cols-3 gap-8">
-          {[["75%", "of people are already using AI at work (Microsoft & LinkedIn, 2024)."], ["46%", "of them started using it less than 6 months before the survey."], ["66%", "of leaders would not hire someone without AI skills."], ["−55%", "Coding task time: 160 min (human) vs 72 min (human + AI), 2022."], ["$150 → $0.08", "Design task: 5 hours (human) vs under 1 minute (Generative AI)."], ["+66%", "Employee productivity improvement reported by Nielsen Norman Group."]].map(([t, d]) => (
-            <Card key={t} className="min-h-[270px]">
-              <div className="slide-subtitle text-primary">{t}</div>
-              <div className="slide-body mt-4">{d}</div>
+          {[["53%", "of US employees use AI at work at least a few times a year.", "Gallup, Q3 2026", "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx"], ["~9 in 10", "survey respondents report regular AI use in at least one business function.", "McKinsey, Aug 2026", "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"], ["66%", "of AI users surveyed say AI lets them spend more time on high-value work.", "Microsoft Work Trend Index, May 2026", "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization"], ["26%", "productivity gain in software development reported by studies (14–15% in customer support).", "Stanford AI Index 2026", "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"], ["41%", "of employers plan to reduce their workforce as AI automates tasks.", "WEF Future of Jobs, Jan 2025", "https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces"], ["77%", "of employers plan to upskill their workers.", "WEF Future of Jobs, Jan 2025", "https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces"]].map(([n, d, source, url]) => (
+            <Card key={n + source + d} className="min-h-[250px] p-8">
+              <div className="slide-subtitle text-primary">{n}</div>
+              <div className="slide-caption mt-3">{d}</div>
+              <div className="slide-caption mt-3 text-muted-foreground">
+                <Ext href={url}>{source}</Ext>
+              </div>
             </Card>
           ))}
         </div>
@@ -349,20 +450,22 @@ export const slides: SlideDef[] = [
     ),
   },
   {
-    title: "GenAI market share 2023",
-    notes: "المصدر: IoT Analytics 2023. الأرقام مقرّبة وبتعبّر عن 2023 بس.",
+    title: "GenAI market share 2024",
+    notes: "المصدر: IoT Analytics، مارس 2025. بيانات 2024 وبعضها تقديري. تعريف فئة النماذج والمنصات: foundation models and model management platforms.",
     render: (p) => (
       <SlideLayout section={"The market"} page={p}>
-        <Title kicker={"Leading vendors"}>{"Market share, 2023"}</Title>
+        <Title kicker={"Leading vendors"}>{"Market share, 2024"}</Title>
         <div className="rise grid grid-cols-3 gap-8">
-          {[["Data center GPUs", "NVIDIA 92% · AMD 3% · Others 5%"], ["Models & platforms", "OpenAI 39% · Microsoft 30% · AWS 8% · Google 7% · Others 16%"], ["Services", "Accenture 6% · other named vendors 1–2% each · Others 86%"]].map(([t, d]) => (
+          {[["Data center GPUs", "NVIDIA 92% · AMD 4% · Huawei 2%"], ["Models & platforms", "Microsoft 39% · AWS 19% · Google 15% · OpenAI 9%"], ["Services", "Accenture 7% · Deloitte 3% · IBM 2% · McKinsey 2% · BCG 2%"]].map(([t, d]) => (
             <Card key={t} className="min-h-[420px]">
               <div className="slide-subtitle text-primary">{t}</div>
               <div className="slide-body-lg mt-4">{d}</div>
             </Card>
           ))}
         </div>
-        <p className="slide-caption mt-8 text-muted-foreground">Source: IoT Analytics Research, Generative AI Market Report 2023–2030. Rounded figures.</p>
+        <p className="slide-caption mt-8 text-muted-foreground">Source:{" "}
+          <Ext href="https://iot-analytics.com/leading-generative-ai-companies/">IoT Analytics, March 2025</Ext>. 2024 data; some
+          shares are estimates.</p>
       </SlideLayout>
     ),
   },
@@ -400,10 +503,10 @@ export const slides: SlideDef[] = [
       <SlideLayout section={"Introducing GenAI"} page={p}>
         <Title kicker={"Text · Visual · Audio · Code"}>{"What can it generate?"}</Title>
         <div className="rise grid grid-cols-3 gap-8">
-          {[["Text", "ChatGPT: essays, summaries, poetry. Jasper: marketing copy."], ["Images", "DALL·E: artwork from prompts. Midjourney: stylized illustrations."], ["Video & animation", "Runway: text to short clips. Pika Labs: animated scenes."], ["Code", "GitHub Copilot: code suggestions. Replit Ghostwriter: building and debugging small apps."], ["Speech & voice", "ElevenLabs: voice generation. Descript Overdub: editing audio with AI voice."], ["Music", "AIVA: classical-style music. Suno: songs from a theme or lyrics."]].map(([t, d]) => (
+          {[["Text", "ChatGPT: essays, summaries, poetry. Jasper: marketing copy."], ["Images", "ChatGPT Images: artwork from prompts. Midjourney: stylized illustrations."], ["Video & animation", "Runway: text to short clips. Pika: animated scenes."], ["Code", "GitHub Copilot: code suggestions. Replit Agent: building and debugging small apps."], ["Speech & voice", "ElevenLabs: voice generation. Descript: editing audio with AI voice."], ["Music", "AIVA: classical-style music. Suno: songs from a theme or lyrics."]].map(([t, d]) => (
             <Card key={t} className="min-h-[270px]">
               <div className="slide-subtitle text-primary">{t}</div>
-              <div className="slide-body mt-4">{d}</div>
+              <div className="slide-body mt-4"><Linked>{d}</Linked></div>
             </Card>
           ))}
         </div>
@@ -565,7 +668,9 @@ export const slides: SlideDef[] = [
             </span>
           ))}
         </div>
-        <p className="slide-caption mt-5 text-muted-foreground">8 tokens · 32 characters · 5 words</p>
+        <p className="slide-caption mt-5 text-muted-foreground">8 tokens · 32 characters · 5 words · Try it:{" "}
+          <Ext href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</Ext>
+        </p>
         <div className="rise mt-16 grid grid-cols-3 gap-8">
           {[
             ["Context window", "How much the model can “remember” in one conversation is measured in tokens."],
@@ -620,10 +725,10 @@ export const slides: SlideDef[] = [
               planning.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Tag>OpenAI o-series</Tag>
-              <Tag>DeepSeek-R1</Tag>
-              <Tag>Gemini Thinking</Tag>
-              <Tag>Claude extended thinking</Tag>
+              <Tag><Linked>OpenAI o-series</Linked></Tag>
+              <Tag><Linked>DeepSeek-R1</Linked></Tag>
+              <Tag><Linked>Gemini Thinking</Linked></Tag>
+              <Tag><Linked>Claude extended thinking</Linked></Tag>
             </div>
           </div>
           <div>
@@ -667,7 +772,7 @@ export const slides: SlideDef[] = [
             ["Grok", "xAI", "Real-time X (Twitter) data"],
           ].map(([t, c, d]) => (
             <Card key={t} className="min-h-[250px] p-8">
-              <div className="slide-subtitle">{t}</div>
+              <div className="slide-subtitle"><Linked>{t}</Linked></div>
               <div className="slide-caption slide-mono mt-1 text-primary">{c}</div>
               <div className="slide-caption mt-4 text-muted-foreground">{d}</div>
             </Card>
@@ -679,14 +784,14 @@ export const slides: SlideDef[] = [
   {
     title: "Specialised GenAI tools",
     notes:
-      "Sora من OpenAI بيعمل فيديو من نص. وفي أدوات متخصصة لكل نوع محتوى. اعرض demo سريع لو الوقت يسمح (مثلاً NotebookLM على PDF المحاضرة نفسها).",
+      "Pika بيعمل فيديو من نص (Sora اتقفل في 2026). وفي أدوات متخصصة لكل نوع محتوى. اعرض demo سريع لو الوقت يسمح (مثلاً NotebookLM على PDF المحاضرة نفسها).",
     render: (p) => (
       <SlideLayout section="Beyond chat" page={p}>
         <Title>Specialised tools by output</Title>
         <div className="rise grid grid-cols-4 gap-6">
           {[
-            ["Images", ["GPT Image / DALL·E", "Midjourney", "Imagen", "Firefly"]],
-            ["Video", ["Sora", "Veo", "Runway", "Kling"]],
+            ["Images", ["GPT Image", "Midjourney", "Imagen", "Firefly"]],
+            ["Video", ["Pika", "Veo", "Runway", "Kling"]],
             ["Code", ["GitHub Copilot", "Cursor", "Claude Code", "Lovable"]],
             ["Research", ["Perplexity", "NotebookLM", "Deep Research", "Elicit"]],
           ].map(([t, items]) => (
@@ -695,7 +800,7 @@ export const slides: SlideDef[] = [
               <ul className="slide-body mt-8 space-y-5">
                 {(items as string[]).map((i) => (
                   <li key={i} className="border-b border-border pb-4">
-                    {i}
+                    <Linked>{i}</Linked>
                   </li>
                 ))}
               </ul>
@@ -713,16 +818,16 @@ export const slides: SlideDef[] = [
       <SlideLayout section="For learners" page={p}>
         <div className="grid h-full grid-cols-[1fr_820px] gap-16">
           <div>
-            <Title kicker="Your personal tutor">ChatGPT “Study & Learn” mode</Title>
+            <Title kicker="Your personal tutor"><Ext href="https://chatgpt.com">ChatGPT</Ext> “Study & Learn” mode</Title>
             <p className="slide-body-lg">
               Instead of handing you the answer, it <span className="hl font-bold">asks questions</span>, gives hints
               and checks your understanding step by step.
             </p>
             <div className="slide-body mt-10 text-muted-foreground">Alternatives</div>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Tag>Gemini · Guided Learning</Tag>
-              <Tag>Claude · Learning mode</Tag>
-              <Tag>DeepSeek</Tag>
+              <Tag><Linked>Gemini · Guided Learning</Linked></Tag>
+              <Tag><Linked>Claude · Learning mode</Linked></Tag>
+              <Tag><Linked>DeepSeek</Linked></Tag>
             </div>
           </div>
           <div className="slide-card space-y-6 p-10">
@@ -1385,16 +1490,18 @@ export const slides: SlideDef[] = [
         <div className="rise grid grid-cols-3 gap-7">
           {[
             ["Loop-x", "AI agents for different roles", "loop-x.co"],
-            ["Gemelo AI", "AI digital-twin creator", "gemelo.ai"],
-            ["Apriora", "AI recruitment interviews", "apriora.ai"],
-            ["Velents", "AI hiring & interviews", "velents.com"],
-            ["Nancy AI", "AI recruitment assistant", "nancy-ai.com"],
+            ["Gemelo AI", "AI-twin video creator", "gemelo.ai"],
+            ["Alex (Apriora)", "AI recruitment interviews", "alex.com"],
+            ["Velents", "AI hiring & interviews", "velents.ai"],
+            ["Nancy AI", "AI interviewer & assessments", "nancy-ai.com"],
             ["Mariana AI", "AI for medical documentation", "marianaai.com"],
           ].map(([t, d, u]) => (
             <Card key={t} className="min-h-[240px]">
-              <div className="slide-subtitle">{t}</div>
+              <div className="slide-subtitle"><Linked>{t}</Linked></div>
               <div className="slide-body mt-3 text-muted-foreground">{d}</div>
-              <div className="slide-caption slide-mono mt-5 text-primary">{u}</div>
+              <div className="slide-caption slide-mono mt-5 text-primary">
+                <Ext href={LINKS[t]}>{u}</Ext>
+              </div>
             </Card>
           ))}
         </div>
@@ -1409,7 +1516,7 @@ export const slides: SlideDef[] = [
         <Title kicker={"Sample job posts"}>{"GenAI freelancing jobs"}</Title>
         <div className="rise grid grid-cols-[1fr_520px] gap-10">
           <Card>
-            <Tag>Upwork</Tag>
+            <Tag><Linked>Upwork</Linked></Tag>
             <ul className="slide-caption mt-8 list-disc space-y-3 pl-7">
               <li>AI image generation and deepfake model creation</li>
               <li>AI developer (RAG + LLM) + full stack</li>
@@ -1426,8 +1533,8 @@ export const slides: SlideDef[] = [
           <Card>
             <Tag>Khamsat & Mostaql</Tag>
             <ul className="slide-body mt-8 space-y-6">
-              <li>Khamsat — Gen AI services</li>
-              <li>Mostaql — Gen AI projects</li>
+              <li><Linked>Khamsat</Linked> — Gen AI services</li>
+              <li><Linked>Mostaql</Linked> — Gen AI projects</li>
             </ul>
           </Card>
         </div>
@@ -1594,8 +1701,8 @@ export const slides: SlideDef[] = [
           ].map(([b, t, s]) => (
             <Card key={t} className={`min-h-[230px] ${b === "Must" ? "border-primary" : ""}`}>
               <Tag>{b}</Tag>
-              <div className="slide-body mt-5 font-bold">{t}</div>
-              <div className="slide-caption slide-mono mt-3 text-primary">{s}</div>
+              <div className="slide-body mt-5 font-bold"><Linked>{t}</Linked></div>
+              <div className="slide-caption slide-mono mt-3 text-primary"><Linked>{s}</Linked></div>
             </Card>
           ))}
         </div>
