@@ -21,7 +21,7 @@ export const slides: SlideDef[] = [
     notes:
       "رحّب بالطلاب وعرّف نفسك. اسألهم: مين فيكم استخدم ChatGPT النهارده؟ ارفعوا إيديكم. الهدف إنهم يخرجوا قادرين يستخدموا أدوات الـ AI باحتراف وبمسؤولية.",
     render: () => (
-      <SlideLayout tone="red" section="ITI">
+      <SlideLayout tone="red" section="Information Technology Institute">
         <div className="rise flex h-full flex-col justify-center">
           <div className="slide-kicker opacity-80">Course · 3h Lecture + 3h Lab</div>
           <h1 className="slide-title-lg mt-8 max-w-[1500px]">
@@ -93,6 +93,115 @@ export const slides: SlideDef[] = [
       </SlideLayout>
     ),
   },
+
+{
+  title: "Generative AI & Prompt Engineering",
+  notes:
+    "Introduce Generative AI as a creative technology. Explain how it learns patterns from large datasets and transforms them into new content. Ask students to share examples of how they have used AI tools.",
+  render: (p) => (
+    <SlideLayout section="Introduction" page={p}>
+      <div className="flex h-full flex-col">
+        <Title kicker="The big picture">
+          Generative AI & Prompt Engineering
+        </Title>
+
+        <div className="rise grid flex-1 grid-cols-[1.2fr_0.8fr] items-center gap-12">
+
+          {/* Left: Main content */}
+          <div>
+            <ul className="slide-body-lg space-y-7 leading-relaxed">
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                Generative AI creates new content like text, images,
+                and music from data.
+              </li>
+
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                It learns patterns from huge datasets to produce
+                human-like output.
+              </li>
+
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                It's revolutionizing fields from education to
+                entertainment to software development.
+              </li>
+
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                Generative AI is not just smart —
+                <span className="font-bold text-primary">
+                  {" "}it's creative.
+                </span>
+              </li>
+
+              <li>
+                <span className="mr-3 text-primary">•</span>
+                With the right prompt, Generative AI can write,
+                draw, or even code.
+              </li>
+            </ul>
+          </div>
+
+          {/* Right: Visual element */}
+          <div className="flex items-center justify-center">
+            <div className="relative flex aspect-square w-full max-w-[540px]
+              items-center justify-center rounded-[40px]
+              bg-primary-soft">
+
+              <div className="absolute left-8 top-10 rounded-2xl
+                bg-card px-6 py-4 shadow-lg">
+                <span className="slide-caption text-primary font-bold">
+                  Text
+                </span>
+              </div>
+
+              <div className="absolute right-8 top-24 rounded-2xl
+                bg-card px-6 py-4 shadow-lg">
+                <span className="slide-caption text-primary font-bold">
+                  Images
+                </span>
+              </div>
+
+              <div className="absolute bottom-16 left-10 rounded-2xl
+                bg-card px-6 py-4 shadow-lg">
+                <span className="slide-caption text-primary font-bold">
+                  Code
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <div className="flex h-48 w-48 items-center
+                  justify-center rounded-[48px] bg-primary
+                  text-[100px] shadow-xl">
+                  🤖
+                </div>
+
+                <div className="slide-subtitle mt-8 font-bold">
+                  Generative AI
+                </div>
+
+                <div className="slide-caption mt-2 text-muted-foreground">
+                  Turning ideas into creations
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom takeaway */}
+        <div className="mt-8 border-t border-border pt-7 text-center">
+          <p className="slide-subtitle font-bold text-primary">
+            Prompt Engineering and Beyond:
+            {" "}It's the Human Touch that Powers Generative AI Success.
+          </p>
+        </div>
+      </div>
+    </SlideLayout>
+  ),
+},
 
   
   {
