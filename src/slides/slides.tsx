@@ -172,30 +172,6 @@ export const slides: SlideDef[] = [
   mythVsRealitySlide,
 
   {
-    title: "Why are we here?",
-    notes:
-      "افتح بنقاش: الـ AI مش هياخد شغلك، لكن اللي بيستخدم AI كويس ممكن ياخده. ركّز على إن الفرق هو المهارة البشرية في توجيه الأداة (الـ Prompt).",
-    render: (p) => (
-      <SlideLayout tone="ink" section="The big idea" page={p}>
-        <div className="rise flex h-full flex-col justify-center">
-          <p className="slide-title-lg max-w-[1600px]">
-            "AI won't replace you.
-            <br />A person <span className="text-primary">using AI</span> might."
-          </p>
-          <p className="slide-body-lg mt-12 max-w-[1300px] opacity-75">
-            Generative AI is not just smart — it's creative. With the right prompt it can write, draw, analyse and
-            code. The human touch is what makes it succeed.
-          </p>
-        </div>
-      </SlideLayout>
-    ),
-  },
-  {
-    title: "Part 1 — From AI to GenAI",
-    notes: "انتقال للجزء الأول.",
-    render: (p) => SectionSlide(p, "01", "From AI to Generative AI", "How we got here — and what actually changed."),
-  },
-  {
     title: "Evolution of AI",
     notes:
       "احكيها كقصة: 1950 تورينج سأل هل الآلة تفكر؟ 1956 ظهر مصطلح AI. 1997 Deep Blue غلب بطل العالم في الشطرنج. 2012 AlexNet بداية ثورة الـ Deep Learning. 2017 جوجل نشرت ورقة Transformer اللي هي أساس كل الـ LLMs. نوفمبر 2022 ChatGPT. ودلوقتي عصر الـ Reasoning والـ Agents.",
@@ -227,6 +203,30 @@ export const slides: SlideDef[] = [
         </div>
       </SlideLayout>
     ),
+  },
+  {
+    title: "Why are we here?",
+    notes:
+      "افتح بنقاش: الـ AI مش هياخد شغلك، لكن اللي بيستخدم AI كويس ممكن ياخده. ركّز على إن الفرق هو المهارة البشرية في توجيه الأداة (الـ Prompt).",
+    render: (p) => (
+      <SlideLayout tone="ink" section="The big idea" page={p}>
+        <div className="rise flex h-full flex-col justify-center">
+          <p className="slide-title-lg max-w-[1600px]">
+            "AI won't replace you.
+            <br />A person <span className="text-primary">using AI</span> might."
+          </p>
+          <p className="slide-body-lg mt-12 max-w-[1300px] opacity-75">
+            Generative AI is not just smart — it's creative. With the right prompt it can write, draw, analyse and
+            code. The human touch is what makes it succeed.
+          </p>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Part 1 — From AI to GenAI",
+    notes: "انتقال للجزء الأول.",
+    render: (p) => SectionSlide(p, "01", "From AI to Generative AI", "How we got here — and what actually changed."),
   },
   {
     title: "What is Generative AI?",
