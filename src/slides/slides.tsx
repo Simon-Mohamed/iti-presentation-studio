@@ -210,6 +210,75 @@ export const slides: SlideDef[] = [
     ),
   },
   {
+    title: "Why do we need to know about Gen AI?",
+    notes:
+      "ابدأ بسؤال الطلاب عن سبب أهمية فهم Gen AI الآن. اربط الإجابات بتغيّر العمل والتعلّم، وتوفير الوقت، وبناء مهارات قابلة للتطور، والتحقق من النتائج والاستخدام المسؤول.",
+    render: (p) => (
+      <SlideLayout section="Why it matters" page={p}>
+        <Title kicker="The case for AI literacy">Why do we need to know about Gen AI?</Title>
+        <div className="rise grid grid-cols-2 gap-8">
+          {[
+            ["01", "AI is everywhere", "It is changing how we work, learn, communicate and create."],
+            ["02", "Boost productivity", "Automate routine tasks and get a useful first draft faster."],
+            ["03", "Stay adaptable", "Build skills that transfer as tools and roles continue to evolve."],
+            ["04", "Think critically", "Know what AI can and cannot do, verify answers and use it responsibly."],
+          ].map(([number, title, description]) => (
+            <Card key={number} className="min-h-[230px]">
+              <div className="flex items-start gap-6">
+                <span className="slide-mono slide-subtitle text-primary">{number}</span>
+                <div>
+                  <h3 className="slide-subtitle">{title}</h3>
+                  <p className="slide-body mt-4 text-muted-foreground">{description}</p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+        <p className="slide-body-lg mt-7 border-l-8 border-primary pl-6">
+          Knowing AI is not about replacing your skills. It is about making them more powerful.
+        </p>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Who should learn about Gen AI?",
+    notes:
+      "وضّح أن Gen AI مناسب للمطورين المتخصصين في AI/ML، ومطوري البرمجيات، ولكل شخص يريد رفع إنتاجيته في أي مهنة.",
+    render: (p) => (
+      <SlideLayout section="Gen AI is for everyone" page={p}>
+        <Title kicker="Every role. Every profession.">Who should learn about Gen AI?</Title>
+        <div className="rise grid grid-cols-3 gap-7">
+          <Card className="min-h-[600px]">
+            <div className="slide-mono slide-subtitle text-primary">01</div>
+            <h3 className="slide-subtitle mt-7">AI / Machine Learning Developers</h3>
+            <div className="mt-6 h-[6px] w-[90px] rounded-full bg-primary" />
+            <p className="slide-body mt-7 text-muted-foreground">
+              Design and refine Generative AI models to create more intelligent and efficient AI-driven solutions.
+            </p>
+          </Card>
+          <Card className="min-h-[600px]">
+            <div className="slide-mono slide-subtitle text-primary">02</div>
+            <h3 className="slide-subtitle mt-7">Software Developers</h3>
+            <div className="mt-6 h-[6px] w-[90px] rounded-full bg-primary" />
+            <ul className="slide-body mt-7 list-disc space-y-6 pl-7 text-muted-foreground">
+              <li>Use AI tools to increase productivity in development tasks.</li>
+              <li>Leverage Generative AI APIs to build AI-powered applications.</li>
+            </ul>
+          </Card>
+          <Card className="min-h-[600px]">
+            <div className="slide-mono slide-subtitle text-primary">03</div>
+            <h3 className="slide-subtitle mt-7">Everyone</h3>
+            <div className="mt-6 h-[6px] w-[90px] rounded-full bg-primary" />
+            <p className="slide-body mt-7 text-muted-foreground">
+              In today’s AI-centric world, everyone should know the basics of Generative AI and use AI tools in their
+              workflows to boost productivity—whatever their profession.
+            </p>
+          </Card>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Why are we here?",
     notes:
       "افتح بنقاش: الـ AI مش هياخد شغلك، لكن اللي بيستخدم AI كويس ممكن ياخده. ركّز على إن الفرق هو المهارة البشرية في توجيه الأداة (الـ Prompt).",
