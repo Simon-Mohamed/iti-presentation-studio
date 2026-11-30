@@ -129,6 +129,11 @@ export const slides: SlideDef[] = [
   ),
 },
   {
+    title: "Part 1 — From AI to GenAI",
+    notes: "انتقال للجزء الأول.",
+    render: (p) => SectionSlide(p, "01", "From AI to Generative AI", "How we got here — and what actually changed."),
+  },
+  {
     title: "AI vs ML vs DL vs GenAI",
     notes:
       "وضّح إنها دوائر جوه بعض: كل GenAI هو Deep Learning، وكل DL هو ML، وكل ML هو AI. اطلب منهم أمثلة من موبايلاتهم: Face ID = DL، ترشيحات Netflix = ML.",
@@ -222,11 +227,6 @@ export const slides: SlideDef[] = [
         </div>
       </SlideLayout>
     ),
-  },
-  {
-    title: "Part 1 — From AI to GenAI",
-    notes: "انتقال للجزء الأول.",
-    render: (p) => SectionSlide(p, "01", "From AI to Generative AI", "How we got here — and what actually changed."),
   },
   {
     title: "What is Generative AI?",
