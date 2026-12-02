@@ -67,7 +67,8 @@ const LINK_PATTERN = new RegExp(
     .join("|")})`,
 );
 
-function Ext({ href, children }: { href: string; children: ReactNode }) {
+function Ext({ href, children }: { href: string | undefined; children: ReactNode }) {
+  if (!href) return <>{children}</>;
   return (
     <a
       href={href}
@@ -82,10 +83,11 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 }
 
 // Turns every known tool or site name inside a text into a clickable link.
-function Linked({ children }: { children: string }) {
+function Linked({ children }: { children: ReactNode }) {
+  const text = typeof children === "string" ? children : "";
   return (
     <>
-      {children.split(LINK_PATTERN).map((part, i) =>
+      {text.split(LINK_PATTERN).map((part, i) =>
         LINKS[part] ? (
           <Ext key={i} href={LINKS[part]}>
             {part}
@@ -127,6 +129,10 @@ export const slides: SlideDef[] = [
           <p className="slide-body-lg mt-10 max-w-[1100px] opacity-90">
             From "what is AI?" to writing prompts that make AI work for you.
           </p>
+          <p className="slide-caption mt-8 opacity-80">
+            Presentation created by <span className="font-bold">Simon Mohamed</span>
+          </p>
+          <p className="slide-caption mt-2 opacity-70">Prepared &amp; Delivered by · Eng. Hany Saad</p>
         </div>
       </SlideLayout>
     ),
@@ -401,7 +407,7 @@ export const slides: SlideDef[] = [
         <Title kicker="Will AI replace jobs?">Gen AI at work: latest statistics</Title>
         <div className="rise grid grid-cols-3 gap-8">
           {[["53%", "of US employees use AI at work at least a few times a year.", "Gallup, Q3 2026", "https://www.gallup.com/699797/indicator-artificial-intelligence.aspx"], ["~9 in 10", "survey respondents report regular AI use in at least one business function.", "McKinsey, Aug 2026", "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"], ["66%", "of AI users surveyed say AI lets them spend more time on high-value work.", "Microsoft Work Trend Index, May 2026", "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization"], ["26%", "productivity gain in software development reported by studies (14–15% in customer support).", "Stanford AI Index 2026", "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"], ["41%", "of employers plan to reduce their workforce as AI automates tasks.", "WEF Future of Jobs, Jan 2025", "https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces"], ["77%", "of employers plan to upskill their workers.", "WEF Future of Jobs, Jan 2025", "https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces"]].map(([n, d, source, url]) => (
-            <Card key={n + source + d} className="min-h-[250px] p-8">
+            <Card key={[n, source, d].join("")} className="min-h-[250px] p-8">
               <div className="slide-subtitle text-primary">{n}</div>
               <div className="slide-caption mt-3">{d}</div>
               <div className="slide-caption mt-3 text-muted-foreground">
@@ -567,7 +573,7 @@ export const slides: SlideDef[] = [
               <div className="slide-subtitle"><Linked>{t}</Linked></div>
               <div className="slide-body mt-3 text-muted-foreground">{d}</div>
               <div className="slide-caption slide-mono mt-5 text-primary">
-                <Ext href={LINKS[t]}>{u}</Ext>
+                <Ext href={LINKS[t ?? ""]}>{u}</Ext>
               </div>
             </Card>
           ))}
