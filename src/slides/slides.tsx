@@ -129,10 +129,7 @@ export const slides: SlideDef[] = [
           <p className="slide-body-lg mt-10 max-w-[1100px] opacity-90">
             From "what is AI?" to writing prompts that make AI work for you.
           </p>
-          <p className="slide-caption mt-8 opacity-80">
-            Presentation created by <span className="font-bold">Simon Mohamed</span>
-          </p>
-          <p className="slide-caption mt-2 opacity-70">Prepared &amp; Delivered by · Eng. Hany Saad</p>
+          <p className="slide-caption mt-8 opacity-80">Prepared &amp; Delivered by Simon Mohamed</p>
         </div>
       </SlideLayout>
     ),
